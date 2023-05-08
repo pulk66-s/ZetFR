@@ -8,6 +8,8 @@ import { RoleModule } from './role/role.module';
 import { Role } from './role/role.entity';
 import { ForumModule } from './forum/forum.module';
 import { Forum } from './forum/forum.entity';
+import { ChatModule } from './chat/chat.module';
+import { Chat } from './chat/chat.entity';
 
 @Module({
   imports: [
@@ -18,12 +20,13 @@ import { Forum } from './forum/forum.entity';
       username: 'root',
       password: '123456',
       database: 'ZetFR',
-      entities: [User, Role, Forum],
+      entities: [User, Role, Forum, Chat],
       synchronize: true,
     }),
     UserModule,
     RoleModule,
     ForumModule,
+    ChatModule,
   ],
   controllers: [AppController],
   providers: [AppService],

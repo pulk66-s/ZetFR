@@ -1,0 +1,48 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Chat } from './chat.entity';
+import { Repository } from 'typeorm';
+import { ChatFilterDto } from './dto/chatFilter.dto';
+import { CreateChatDto } from './dto/createChat.dto';
+
+@Injectable()
+export class ChatService {
+  constructor(
+    @InjectRepository(Chat) private readonly chatRepository: Repository<Chat>,
+  ) {}
+
+  async getAllChats(): Promise<Chat[]> {
+    return await this.chatRepository.find({
+      relations: ['creator', 'forum'],
+    });
+  }
+
+  async getChats(filter: ChatFilterDto): Promise<Chat[]> {
+    return await this.chatRepository.find({
+      where: filter,
+      relations: ['creator', 'forum'],
+    });
+  }
+
+  async getChatByUuid(uuid: string): Promise<Chat> {
+    return await this.chatRepository.findOne({
+      where: { uuid },
+      relations: ['creator', 'forum'],
+    });
+  }
+
+  async createChat(chat: CreateChatDto): Promise<Chat> {
+    return await this.chatRepository.save(chat);
+  }
+
+  async updateChat(filter: ChatFilterDto, chat: Chat): Promise<Chat[]> {
+    const chats: Chat[] = await this.getChats(filter);
+
+    await this.chatRepository.update(filter, chat);
+    return chats;
+  }
+
+  async deleteChat(filter: ChatFilterDto): Promise<Chat[]> {
+    return await this.chatRepository.remove(await this.getChats(filter));
+  }
+}

@@ -14,28 +14,28 @@ export class ForumService {
 
   async getAllForums(): Promise<Forum[]> {
     return await this.forumRepository.find({
-      relations: ['creator'],
+      relations: ['creator', 'chats'],
     });
   }
 
   async getForums(filter: ForumFilterDto): Promise<Forum[]> {
     return await this.forumRepository.find({
       where: filter,
-      relations: ['creator'],
+      relations: ['creator', 'chats'],
     });
   }
 
   async getForumByUuid(uuid: string): Promise<Forum> {
     return await this.forumRepository.findOne({
       where: { uuid },
-      relations: ['creator'],
+      relations: ['creator', 'chats'],
     });
   }
 
   async getForumByName(name: string): Promise<Forum> {
     return await this.forumRepository.findOne({
       where: { name },
-      relations: ['creator'],
+      relations: ['creator', 'chats'],
     });
   }
 

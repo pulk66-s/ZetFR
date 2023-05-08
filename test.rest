@@ -137,7 +137,7 @@ Content-Type: application/json
     "name": "forum2",
     "description": "description2",
     "creator": {
-        "uuid": "3ff226bb-3e04-479a-87f3-ad00468321b8"
+        "uuid": "5e1e1d84-e8c6-4e16-a66c-042a400a347c"
     }
 }
 ###
@@ -176,3 +176,18 @@ Content-Type: application/json
 }
 ###
 GET http://localhost:3000/forum/
+###
+GET http://localhost:3000/chat
+###
+POST http://localhost:3000/chat
+Content-Type: application/json
+
+{
+    "content": "content1",
+    "forum": {
+        "uuid": "cd5b6132-7078-4211-9840-14d6f47b75f7"
+    },
+    "creator": {
+        "uuid": "5e1e1d84-e8c6-4e16-a66c-042a400a347c"
+    }
+}
