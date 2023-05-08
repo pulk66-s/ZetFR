@@ -1,4 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinTable,
+} from 'typeorm';
+import { User } from '../user/user.entity';
 
 @Entity()
 export class Forum {
@@ -10,4 +17,8 @@ export class Forum {
 
   @Column()
   description: string;
+
+  @ManyToOne(() => User, (user) => user.forums)
+  @JoinTable()
+  creator: User;
 }

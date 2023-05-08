@@ -135,7 +135,10 @@ Content-Type: application/json
 
 {
     "name": "forum2",
-    "description": "description2"
+    "description": "description2",
+    "creator": {
+        "uuid": "3ff226bb-3e04-479a-87f3-ad00468321b8"
+    }
 }
 ###
 GET http://localhost:3000/forum/

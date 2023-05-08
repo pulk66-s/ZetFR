@@ -3,9 +3,12 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToMany,
+  OneToMany,
   JoinTable,
 } from 'typeorm';
 import { Role } from '../role/role.entity';
+import { Forum } from 'src/forum/forum.entity';
+import { Chat } from 'src/chat/chat.entity';
 
 @Entity()
 export class User {
@@ -28,4 +31,12 @@ export class User {
   })
   @JoinTable()
   roles: Role[];
+
+  @OneToMany(() => Forum, (forum) => forum.creator)
+  @JoinTable()
+  forums: Forum[];
+
+  @OneToMany(() => Chat, (chat) => chat.creator)
+  @JoinTable()
+  chats: Chat[];
 }
