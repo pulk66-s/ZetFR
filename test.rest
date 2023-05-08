@@ -11,6 +11,15 @@ Content-Type: application/json
     "email": "hugo.marrasse@epitech.eu"
 }
 ###
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "name": "John2",
+    "password": "123456",
+    "email": "hugo.marrasse@epitech.eu"
+}
+###
 GET http://localhost:3000/user/
 ###
 GET http://localhost:3000/user/
@@ -46,3 +55,53 @@ Content-Type: application/json
 }
 ###
 GET http://localhost:3000/user/
+###
+GET http://localhost:3000/role
+###
+POST http://localhost:3000/role
+Content-Type: application/json
+
+{
+    "name": "admin"
+}
+###
+POST http://localhost:3000/role
+Content-Type: application/json
+
+{
+    "name": "user"
+}
+###
+GET http://localhost:3000/role/
+###
+GET http://localhost:3000/role/
+Content-Type: application/json
+
+{
+    "name": "admin"
+}
+###
+GET http://localhost:3000/role/3342c355-fd76-4118-8263-37c55f24830d
+###
+GET http://localhost:3000/role/name/admin
+###
+PUT http://localhost:3000/role/
+Content-Type: application/json
+
+{
+    "filter": {
+        "name": "admin"
+    },
+    "role": {
+        "name": "admin2"
+    }
+}
+###
+GET http://localhost:3000/role/
+###
+DELETE http://localhost:3000/role/
+Content-Type: application/json
+
+{
+    "name": "admin2"
+}
