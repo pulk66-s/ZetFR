@@ -119,3 +119,57 @@ Content-Type: application/json
 {
     "name": "admin2"
 }
+###
+GET http://localhost:3000/forum
+###
+POST http://localhost:3000/forum
+Content-Type: application/json
+
+{
+    "name": "forum1",
+    "description": "description1"
+}
+###
+POST http://localhost:3000/forum
+Content-Type: application/json
+
+{
+    "name": "forum2",
+    "description": "description2"
+}
+###
+GET http://localhost:3000/forum/
+###
+GET http://localhost:3000/forum/name/forum1
+###
+GET http://localhost:3000/forum/6914bbf3-f613-43b4-8502-29601c188347
+###
+GET http://localhost:3000/forum/
+Content-Type: application/json
+
+{
+    "name": "forum1"
+}
+###
+PUT http://localhost:3000/forum/
+Content-Type: application/json
+
+{
+    "filter": {
+        "name": "forum1"
+    },
+    "forum": {
+        "description": "description3"
+    }
+}
+###
+GET http://localhost:3000/forum/
+###
+DELETE http://localhost:3000/forum/
+Content-Type: application/json
+
+{
+    "name": "forum1"
+}
+###
+GET http://localhost:3000/forum/

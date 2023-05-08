@@ -6,6 +6,8 @@ import { User } from './user/user.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RoleModule } from './role/role.module';
 import { Role } from './role/role.entity';
+import { ForumModule } from './forum/forum.module';
+import { Forum } from './forum/forum.entity';
 
 @Module({
   imports: [
@@ -16,11 +18,12 @@ import { Role } from './role/role.entity';
       username: 'root',
       password: '123456',
       database: 'ZetFR',
-      entities: [User, Role],
+      entities: [User, Role, Forum],
       synchronize: true,
     }),
     UserModule,
     RoleModule,
+    ForumModule,
   ],
   controllers: [AppController],
   providers: [AppService],
