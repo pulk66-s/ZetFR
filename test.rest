@@ -1,0 +1,48 @@
+GET http://localhost:3000/
+###
+GET http://localhost:3000/user
+###
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "name": "John",
+    "password": "123456",
+    "email": "hugo.marrasse@epitech.eu"
+}
+###
+GET http://localhost:3000/user/
+###
+GET http://localhost:3000/user/
+Content-Type: application/json
+
+{
+    "name": "John"
+}
+###
+GET http://localhost:3000/user/3ec45853-8d20-413a-b252-d44391c8c434
+###
+GET http://localhost:3000/user/name/John
+###
+PUT http://localhost:3000/user/
+Content-Type: application/json
+
+{
+    "filter": {
+        "name": "John"
+    },
+    "user": {
+        "email": "test.email@gmail.com"
+    }
+}
+###
+GET http://localhost:3000/user/
+###
+DELETE http://localhost:3000/user/
+Content-Type: application/json
+
+{
+    "name": "John"
+}
+###
+GET http://localhost:3000/user/

@@ -1,0 +1,34 @@
+version: "3"
+
+services:
+  mariaDB:
+    image: mariadb:latest
+    build:
+      context: ./mariadb
+    container_name: mariaDB
+    restart: always
+    ports:
+      - "3306:3306"
+    networks:
+      - mariaDB
+    environment:
+      - MARIADB_ROOT_PASSWORD=123456
+
+  nestJS:
+    build:
+      context: ./back
+    image: node:latest
+    container_name: nestjs
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - mariaDB
+    depends_on:
+      - mariaDB
+
+networks:
+  mariaDB: {}
+
+volumes:
+  mariaDB: {}
