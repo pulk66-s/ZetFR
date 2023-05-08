@@ -1,4 +1,5 @@
 import { IsOptional, IsString, IsUUID } from 'class-validator';
+import { Tag } from 'src/tag/tag.entity';
 import { User } from 'src/user/user.entity';
 
 export class ForumFilterDto {
@@ -12,4 +13,7 @@ export class ForumFilterDto {
 
   @IsOptional()
   creator: User;
+
+  @IsOptional()
+  tags: Tag[];
 }
