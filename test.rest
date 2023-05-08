@@ -20,6 +20,20 @@ Content-Type: application/json
     "email": "hugo.marrasse@epitech.eu"
 }
 ###
+POST http://localhost:3000/user
+Content-Type: application/json
+
+{
+    "name": "John3",
+    "password": "123456",
+    "email": "hugo.marrasse@epitech.eu",
+    "roles": [
+        {
+            "name": "admin"
+        }
+    ]
+}
+###
 GET http://localhost:3000/user/
 ###
 GET http://localhost:3000/user/
@@ -81,7 +95,7 @@ Content-Type: application/json
     "name": "admin"
 }
 ###
-GET http://localhost:3000/role/3342c355-fd76-4118-8263-37c55f24830d
+GET http://localhost:3000/role/2db2ef9d-2c84-4996-b534-0ce9d7980c91
 ###
 GET http://localhost:3000/role/name/admin
 ###

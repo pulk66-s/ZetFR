@@ -4,8 +4,8 @@ import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { User } from './user/user.entity';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { RoleModule } from './roles/role.module';
-import { Role } from './roles/role.entity';
+import { RoleModule } from './role/role.module';
+import { Role } from './role/role.entity';
 
 @Module({
   imports: [

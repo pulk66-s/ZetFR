@@ -1,4 +1,10 @@
-import { IsEmail, IsString, IsStrongPassword } from 'class-validator';
+import {
+  IsEmail,
+  IsOptional,
+  IsString,
+  IsStrongPassword,
+} from 'class-validator';
+import { Role } from 'src/role/role.entity';
 
 export class CreateUserDto {
   @IsString()
@@ -9,4 +15,7 @@ export class CreateUserDto {
 
   @IsStrongPassword()
   password: string;
+
+  @IsOptional()
+  roles: Role[];
 }

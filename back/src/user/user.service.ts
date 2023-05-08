@@ -12,7 +12,9 @@ export class UserService {
   ) {}
 
   async getAllUsers(): Promise<User[]> {
-    return await this.userRepository.find();
+    return await this.userRepository.find({
+      relations: ['roles'],
+    });
   }
 
   async getUserByUuid(uuid: string): Promise<User> {
@@ -20,6 +22,7 @@ export class UserService {
       where: {
         uuid: uuid,
       },
+      relations: ['roles'],
     });
   }
 
@@ -28,12 +31,14 @@ export class UserService {
       where: {
         name: name,
       },
+      relations: ['roles'],
     });
   }
 
   async getUsers(filter: UserFilterDto): Promise<User[]> {
     return await this.userRepository.find({
       where: filter,
+      relations: ['roles'],
     });
   }
 

@@ -1,4 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToMany,
+  JoinTable,
+} from 'typeorm';
+import { Role } from '../role/role.entity';
 
 @Entity()
 export class User {
@@ -13,4 +20,12 @@ export class User {
 
   @Column()
   email: string;
+
+  @ManyToMany(() => Role, (role) => role.users, {
+    cascade: true,
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
+  @JoinTable()
+  roles: Role[];
 }
