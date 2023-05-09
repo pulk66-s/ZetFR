@@ -3,6 +3,7 @@ import React from "react";
 import Storage from "../../services/Storage";
 import AuthApi from "../../services/Auth.api";
 import ForumApi from "../../services/Forum.api";
+import BasicHeaderComponent from "../../components/headers/basicHeader.component";
 
 export default class HomeForumComponent extends React.Component {
   constructor(props) {
@@ -25,20 +26,6 @@ export default class HomeForumComponent extends React.Component {
       .finally(() => this.forceUpdate());
   }
 
-  header = () => {
-    return (
-      <div className="header_div">
-        <header>
-          <div>
-            <a href="/zet/rules">
-              <p>Rules</p>
-            </a>
-          </div>
-        </header>
-      </div>
-    );
-  };
-
   createForum = (forum) => {
     console.log(forum);
     return (
@@ -47,7 +34,9 @@ export default class HomeForumComponent extends React.Component {
           <div>Creator: {forum.creator ?? "Unknown"}</div>
         </div>
         <div className="forum_right">
-          <div className="forum_name">{forum.name}</div>
+          <div className="forum_name">
+            <a href={`/forum/${forum.uuid}`}>{forum.name}</a>
+          </div>
           <div className="forum_description">{forum.description}</div>
         </div>
       </div>
@@ -61,7 +50,7 @@ export default class HomeForumComponent extends React.Component {
     }
     return (
       <div className="parent_div">
-        {this.header()}
+        <BasicHeaderComponent />
         <div className="forum_body">
           <h1>Latest Forums</h1>
           <div className="forum_list">
