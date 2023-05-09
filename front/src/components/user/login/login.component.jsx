@@ -41,19 +41,23 @@ export default class LoginComponent extends React.Component {
       Storage.setLoginToken(response.token);
       window.location.href = "/forum";
     }
-  }
+  };
 
   isLoginComponent = () => {
     return (
       <div className="parent">
-        <h2 className="login_text">LogIn</h2>
+        <h2 className="login_text black">LogIn</h2>
         <form onSubmit={this.validForm} className="form">
           <div className="input_div">
-            <label htmlFor="email">email</label>
+            <label htmlFor="email" className="black">
+              email
+            </label>
             <input type="email" name="email" onChange={this.handleFormChange} />
           </div>
           <div className="input_div">
-            <label htmlFor="password">password</label>
+            <label htmlFor="password" className="black">
+              password
+            </label>
             <input
               type="password"
               name="password"
@@ -65,7 +69,7 @@ export default class LoginComponent extends React.Component {
           </div>
         </form>
         <div className="signup_div">
-          <a onClick={this.changeSignup}>Sign Up</a>
+          <a onClick={this.changeSignup} className="black">Sign Up</a>
         </div>
       </div>
     );

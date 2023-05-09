@@ -35,7 +35,13 @@ export default class SignupComponent extends React.Component {
       });
       return;
     }
-    if (await UserApi.create(this.state.name, this.state.email, this.state.password)) {
+    if (
+      await UserApi.create(
+        this.state.name,
+        this.state.email,
+        this.state.password
+      )
+    ) {
       Swal.fire({
         icon: "success",
         title: "Success",
@@ -58,18 +64,24 @@ export default class SignupComponent extends React.Component {
   isSignupComponent = () => {
     return (
       <div className="parent">
-        <h2 className="login_text">SignUp</h2>
+        <h2 className="login_text black">SignUp</h2>
         <form className="form" onSubmit={this.validForm}>
           <div className="input_div">
-            <label htmlFor="username">username</label>
+            <label htmlFor="username" className="black">
+              username
+            </label>
             <input type="text" name="name" onChange={this.handleFormChange} />
           </div>
           <div className="input_div">
-            <label htmlFor="email">email</label>
+            <label htmlFor="email" className="black">
+              email
+            </label>
             <input type="email" name="email" onChange={this.handleFormChange} />
           </div>
           <div className="input_div">
-            <label htmlFor="password">password</label>
+            <label htmlFor="password" className="black">
+              password
+            </label>
             <input
               type="password"
               name="password"
@@ -77,7 +89,9 @@ export default class SignupComponent extends React.Component {
             />
           </div>
           <div className="input_div">
-            <label htmlFor="password">confirm password</label>
+            <label htmlFor="password" className="black">
+              confirm password
+            </label>
             <input
               type="password"
               name="confirmPassword"

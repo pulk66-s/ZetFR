@@ -123,7 +123,7 @@ Content-Type: application/json
     "name": "admin2"
 }
 ###
-GET http://localhost:3000/forum
+GET http://localhost:3000/forum?page=1&page_size=20
 ###
 POST http://localhost:3000/forum
 Content-Type: application/json

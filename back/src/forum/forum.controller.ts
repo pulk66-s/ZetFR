@@ -6,20 +6,43 @@ import {
   Param,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
 import { ForumService } from './forum.service';
 import { ForumFilterDto } from './dto/forumFilter.dto';
 import { Forum } from './forum.entity';
 import { CreateForumDto } from './dto/createForum.dto';
 import { UpdateForumDto } from './dto/updateForum.dto';
+import { ForumQueryParamDto } from './dto/forumQueryParam.dto';
 
 @Controller('forum')
 export class ForumController {
   constructor(private readonly forumService: ForumService) {}
 
   @Get('/')
-  async getAllForums(@Body() filter: ForumFilterDto): Promise<Forum[]> {
-    return await this.forumService.getForums(filter);
+  async getAllForums(
+    @Body() filter: ForumFilterDto,
+    @Query('page') page: number,
+    @Query('page_size') pageSize: number,
+  ): Promise<any> {
+    const queryParam: ForumQueryParamDto = {
+      paging: {
+        page: page,
+        pageSize: pageSize,
+      },
+    };
+
+    const res: Forum[] = await this.forumService.getForums(filter, queryParam);
+
+    return {
+      data: res,
+      paging: {
+        page: page,
+        pageSize: pageSize,
+        fetched: res.length,
+        total: await this.forumService.countForums(filter),
+      },
+    };
   }
 
   @Get('/:uuid')
