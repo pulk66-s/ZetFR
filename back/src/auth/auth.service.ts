@@ -21,7 +21,6 @@ export class AuthService {
       if (this.usersService.comparePassword(password, user)) {
         const data = { ...user, password: undefined };
 
-        console.log('data', data);
         return {
           message: 'User logged in successfully',
           token: await this.createToken(data),
@@ -33,6 +32,23 @@ export class AuthService {
     }
     return {
       message: 'User not found',
+    };
+  }
+
+  async validUserToken(token: string): Promise<any> {
+    const user: User = await this.jwtService.decode(token);
+
+    if (!user) {
+      throw new Error('Invalid token');
+    }
+
+    const fetchedUser: User = await this.usersService.getUserByUuid(user.uuid);
+
+    if (!fetchedUser) {
+      throw new Error('Invalid token');
+    }
+    return {
+      message: 'Valid token',
     };
   }
 }

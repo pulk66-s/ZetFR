@@ -21,6 +21,19 @@ class AuthApi extends BaseApi {
             return null;
         }
     }
+
+    async validUserToken(token) {
+        try {
+            await this.post('/user/valid', {
+                token: token
+            })
+
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
+        }
+    }
 }
 
 const authApi = new AuthApi();

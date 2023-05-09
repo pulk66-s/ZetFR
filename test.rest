@@ -3,7 +3,7 @@ GET http://localhost:3000/
 GET http://localhost:3000/user
 ### 
 GET http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZTkzZDBiNmYtZmRlOS00NzYzLWE0ZGYtMWI3ZTY5MmMyYzk3IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsInJvbGVzIjpbXSwiaWF0IjoxNjgzNjYzNjc3LCJleHAiOjE2ODM2NjcyNzd9.bQdwEj80W6DshZ9yav516rbDxjiUbkw-HwHh6TnzXvA
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjM5MDc3N2MtYmMxYi00ZThhLTk4MDUtODQ0MDdiNGUxOGI2IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsInJvbGVzIjpbXSwiaWF0IjoxNjgzNjY0ODg5LCJleHAiOjE2ODM2Njg0ODl9.HKndkAOye3caMO8vckQu835SAENHm_Nt6mNgCqAZZ_A
 ###
 POST http://localhost:3000/user
 Content-Type: application/json
@@ -213,6 +213,13 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "password": "123456",
-    "email": "hugo.marrasse@epitech.eu"
+    "password": "jean",
+    "email": "jean@gmail.com"
+}
+###
+POST http://localhost:3000/auth/user/valid
+Content-Type: application/json
+
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNzM0NWVhYTgtYjJmYy00MmU3LTg3YmMtMzQ5OWNjOTAxNjcwIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM2NjYwODUsImV4cCI6MTY4MzY2OTY4NX0.BzKLbZopkvypFjvWyfGL-gKy_DWHoY395M4MidvHZgw"
 }

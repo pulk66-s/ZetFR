@@ -2,6 +2,7 @@ import React from "react";
 import SignupComponent from "../signup/signup.component";
 import "./login.component.css";
 import AuthApi from "../../../services/Auth.api";
+import Storage from "../../../services/Storage";
 
 export default class LoginComponent extends React.Component {
   constructor(props) {
@@ -14,9 +15,7 @@ export default class LoginComponent extends React.Component {
   }
 
   changeSignup = () => {
-    console.log("changeSignup");
     this.isLogin = false;
-    // window.location.reload(false);
     this.forceUpdate();
   };
 
@@ -39,7 +38,8 @@ export default class LoginComponent extends React.Component {
     const response = await AuthApi.login(this.state.email, this.state.password);
 
     if (response) {
-      console.log("response", response);
+      Storage.setLoginToken(response.token);
+      window.location.href = "/forum";
     }
   }
 

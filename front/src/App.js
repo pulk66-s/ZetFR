@@ -1,14 +1,17 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/main/home.page';
+import HomeForumComponent from './pages/forum/home.page';
+import NotLoggedPage from './pages/main/notLogged.page';
 
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />}>
-        </Route>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/forum" element={<HomeForumComponent />} />
+        <Route path="/user/disconnected" element={<NotLoggedPage />} />
       </Routes>
     </BrowserRouter>
   );
