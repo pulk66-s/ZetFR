@@ -1,3 +1,7 @@
+/* * {
+    border: 1px solid red;
+} */
+
 html {
     height: 100%;
     width: 100%;
@@ -23,11 +27,9 @@ html, body {
     width: 100%;
     margin: 0;
     padding: 0;
-    border: 1px solid red;
 }
 
 .logo_div {
-    border: 1px solid red;
     position: absolute;
     bottom: 10px;
     left: 50%;
@@ -53,4 +55,23 @@ html, body {
 
 .blue {
     color: blue;
+}
+
+.white {
+    color: white;
+}
+
+.description {
+    margin-top: 2%;
+    text-align: center;
+}
+
+.login_form {
+    width: 25%;
+    height: 50%;
+    margin: 0 auto;
+}
+
+.submit_btn {
+    padding-top: 10px;
 }
