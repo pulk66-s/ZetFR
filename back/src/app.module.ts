@@ -12,6 +12,8 @@ import { ChatModule } from './chat/chat.module';
 import { Chat } from './chat/chat.entity';
 import { TagModule } from './tag/tag.module';
 import { Tag } from './tag/tag.entity';
+import { AuthModule } from './auth/auth.module';
+import { JWTModule } from './jwt/jwt.module';
 
 @Module({
   imports: [
@@ -30,6 +32,8 @@ import { Tag } from './tag/tag.entity';
     ForumModule,
     ChatModule,
     TagModule,
+    AuthModule,
+    JWTModule,
   ],
   controllers: [AppController],
   providers: [AppService],
