@@ -1,6 +1,9 @@
 GET http://localhost:3000/
 ###
 GET http://localhost:3000/user
+### 
+GET http://localhost:3000/user
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiY2ZmODhhYTktOTFkNy00N2I2LWJiZDQtMjc0ZjE4YWE3MGUyIiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsInJvbGVzIjpbXSwiaWF0IjoxNjgzNjUxMTAyLCJleHAiOjE2ODM2NTQ3MDJ9.mMSsK-xlPyau69HiY4shWv86RCLEThxTUosWiEHZ6oc
 ###
 POST http://localhost:3000/user
 Content-Type: application/json
@@ -204,4 +207,12 @@ Content-Type: application/json
 
 {
     "name": "Zet"
+}
+###
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "password": "123456",
+    "email": "hugo.marrasse@epitech.eu"
 }

@@ -21,6 +21,8 @@ import { AuthModule } from './auth/auth.module';
 import { JWTModule } from './jwt/jwt.module';
 import { AuthMiddleware } from './middleware/auth.middleware';
 import { UserController } from './user/user.controller';
+import { ConfigModule } from '@nestjs/config';
+import configuration from 'config/configuration';
 
 @Module({
   imports: [
@@ -41,6 +43,9 @@ import { UserController } from './user/user.controller';
     TagModule,
     AuthModule,
     JWTModule,
+    ConfigModule.forRoot({
+      load: [configuration],
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,0 +1,41 @@
+html {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* * {
+    border: 1px solid red;
+} */
+
+.beer_logo {
+    width: 20%;
+    height: 20%;
+}
+
+
+.parent_div {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid red;
+}
+
+.logo_div {
+    border: 1px solid red;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 0);
+    display: inline-block;
+    text-align: center;
+}
