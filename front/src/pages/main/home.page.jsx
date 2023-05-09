@@ -5,6 +5,7 @@ import LoginComponent from "../../components/user/login/login.component";
 function HomePage() {
   return (
     <div className="parent_div">
+      <div className=""></div>
       <h1 className="title">
         Zet <span className="blue">F</span>
         <span className="red">R</span>

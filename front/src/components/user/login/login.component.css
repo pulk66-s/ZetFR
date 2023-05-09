@@ -1,3 +1,7 @@
+.parent * {
+    border: 1px solid black;
+}
+
 .parent {
     background-color: white;
     height: 100%;
@@ -21,7 +25,7 @@
 }
 
 .form {
-    height: 90%;
+    height: 80%;
 }
 
 .submit_btn {
@@ -33,4 +37,9 @@
 
 .submit_btn>* {
     width: 100%;
+}
+
+.signup_div {
+    height: 20%;
+    text-align: center;
 }
