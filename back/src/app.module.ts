@@ -1,4 +1,9 @@
-import { Module } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
@@ -14,6 +19,8 @@ import { TagModule } from './tag/tag.module';
 import { Tag } from './tag/tag.entity';
 import { AuthModule } from './auth/auth.module';
 import { JWTModule } from './jwt/jwt.module';
+import { AuthMiddleware } from './middleware/auth.middleware';
+import { UserController } from './user/user.controller';
 
 @Module({
   imports: [
@@ -38,4 +45,14 @@ import { JWTModule } from './jwt/jwt.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(AuthMiddleware)
+      .exclude({
+        path: '/user',
+        method: RequestMethod.POST,
+      })
+      .forRoutes(UserController);
+  }
+}
