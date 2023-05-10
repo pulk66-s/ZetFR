@@ -1,0 +1,63 @@
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: white;
+}
+
+.forum_box {
+    width: 60%;
+    height: max-content;
+    margin: auto;
+    margin-top: 10px;
+    background-color: #1a1a1a;
+    border-radius: 10px;
+}
+
+.full_size {
+    width: 100%;
+    height: 100%;
+}
+
+.contouring_red {
+    border: 1px solid red;
+}
+
+.contouring_blue {
+    border: 1px solid blue;
+}
+
+.parent_div {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.forum_title {
+    width: 100%;
+    height: 10%;
+    top: 0;
+    text-align: center;
+    font-size: 42px;
+}
+
+.chat_box {
+    width: 98%;
+    height: 78%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #101010;
+}
+
+.forum_header {
+    width: 100%;
+    height: 20%;
+}
