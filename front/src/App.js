@@ -6,6 +6,9 @@ import NotLoggedPage from './pages/main/notLogged.page';
 import ZetRulePage from './pages/zet/rules.page';
 import ForumByUuidPage from './pages/forum/uuid.page';
 import CreateForumPage from './pages/forum/create.page';
+import AdminHomePage from './pages/admin/home.page';
+import AdminUserPage from './pages/admin/user.page';
+import AdminForumPage from './pages/admin/forum.page';
 
 
 function App() {
@@ -18,6 +21,9 @@ function App() {
         <Route path="/forum/create" element={<CreateForumPage />} />
         <Route path="/user/disconnected" element={<NotLoggedPage />} />
         <Route path="/zet/rules" element={ZetRulePage} />
+        <Route path="/admin" element={<AdminHomePage />} />
+        <Route path="/admin/user" element={<AdminUserPage />} />
+        <Route path="/admin/forum" element={<AdminForumPage />} />
       </Routes>
     </BrowserRouter>
   );

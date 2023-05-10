@@ -6,20 +6,43 @@ import {
   Param,
   Post,
   Put,
+  Query,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { User } from './user.entity';
 import { UserFilterDto } from './dto/getUser.filter.dto';
 import { UpdateUserDto } from './dto/updateUser.dto';
 import { CreateUserDto } from './dto/createUser.dto';
+import { UserQueryParamDto } from './dto/userQueryParam.dto';
 
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   @Get('/')
-  async getUser(@Body() filter: UserFilterDto): Promise<User[]> {
-    return await this.userService.getUsers(filter);
+  async getUser(
+    @Body() filter: UserFilterDto,
+    @Query('page') page: number,
+    @Query('page_size') pageSize: number,
+  ): Promise<any> {
+    const queryParam: UserQueryParamDto = {
+      paging: {
+        page: page,
+        pageSize: pageSize,
+      },
+    };
+
+    const users: User[] = await this.userService.getUsers(filter, queryParam);
+
+    return {
+      data: users,
+      paging: {
+        page: queryParam.paging.page,
+        pageSize: queryParam.paging.pageSize,
+        fetched: users.length,
+        total: await this.userService.countUsers(filter),
+      },
+    };
   }
 
   @Get('/:uuid')
@@ -47,7 +70,7 @@ export class UserController {
 
   @Delete('/')
   async deleteUser(@Body() filter: UserFilterDto): Promise<User> {
-    const users: User[] = await this.getUser(filter);
+    const users: User[] = await this.userService.getUsers(filter);
 
     if (users.length === 0) {
       throw new Error('User not found');

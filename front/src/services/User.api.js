@@ -36,6 +36,17 @@ class UserApi extends BaseApi {
             return {};
         }
     }
+
+    async getUsers(token, page = 1, pageSize = 10) {
+        try {
+            const res = await this.get(`/?$page=${page}&page_size=${pageSize}`, {}, token);
+
+            return res.data;
+        } catch (err) {
+            console.log(err)
+            return []
+        }
+    }
 }
 
 const userApi = new UserApi();

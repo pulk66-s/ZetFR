@@ -2,14 +2,14 @@ GET http://localhost:3000/
 ###
 GET http://localhost:3000/user
 ### 
-GET http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiOTg5MjRhMGUtYTY2My00MzY1LTg1YmUtMWFkYTc1MzZmMWVmIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM3MzMwNTUsImV4cCI6MTY4MzczNjY1NX0.3AatV-0oPQYVIf1MdLgReh7QW6Tlpu_RB0N8vrhSMKE
+GET http://localhost:3000/user?page=1&page_size=10
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNGI2OTMxMDMtN2ZhYi00MGI5LThmYmEtZjkyZTdiZGIzMDNjIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM3NDQ2ODksImV4cCI6MTY4Mzc0ODI4OX0.PIgALBxXU2Xll-6udQ3fyGED5ishk0ur_gy8BdiMAfs
 ###
 POST http://localhost:3000/user
 Content-Type: application/json
 
 {
-    "name": "John",
+    "name": "John2",
     "password": "123456",
     "email": "hugo.marrasse@epitech.eu"
 }

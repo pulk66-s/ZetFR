@@ -5,6 +5,7 @@ import { User } from './user.entity';
 import { UserFilterDto } from './dto/getUser.filter.dto';
 import { CreateUserDto } from './dto/createUser.dto';
 import { createHash } from 'crypto';
+import { UserQueryParamDto } from './dto/userQueryParam.dto';
 
 @Injectable()
 export class UserService {
@@ -27,9 +28,29 @@ export class UserService {
     return user.password === tryLogUser.password;
   }
 
-  async getAllUsers(): Promise<User[]> {
+  fillDefaultQueryParams(queryParam: UserQueryParamDto): UserQueryParamDto {
+    return {
+      ...queryParam,
+      paging: {
+        page: queryParam.paging.page || 1,
+        pageSize: queryParam.paging.pageSize || 10,
+      },
+    };
+  }
+
+  async getAllUsers(queryParam: UserQueryParamDto): Promise<User[]> {
+    queryParam = this.fillDefaultQueryParams(queryParam);
+
     return await this.userRepository.find({
       relations: ['roles'],
+      skip: (queryParam.paging.page - 1) * queryParam.paging.pageSize,
+      take: queryParam.paging.pageSize,
+    });
+  }
+
+  async countUsers(filter: UserFilterDto): Promise<number> {
+    return await this.userRepository.count({
+      where: filter,
     });
   }
 
@@ -60,10 +81,23 @@ export class UserService {
     });
   }
 
-  async getUsers(filter: UserFilterDto): Promise<User[]> {
+  async getUsers(
+    filter: UserFilterDto,
+    queryParam: UserQueryParamDto = undefined,
+  ): Promise<User[]> {
+    if (queryParam === undefined) {
+      return await this.userRepository.find({
+        where: filter,
+        relations: ['roles'],
+      });
+    }
+    queryParam = this.fillDefaultQueryParams(queryParam);
+
     return await this.userRepository.find({
       where: filter,
       relations: ['roles'],
+      skip: (queryParam.paging.page - 1) * queryParam.paging.pageSize,
+      take: queryParam.paging.pageSize,
     });
   }
 
