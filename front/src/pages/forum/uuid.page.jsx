@@ -8,6 +8,8 @@ import ChatApi from "../../services/Chat.api";
 import Storage from "../../services/Storage";
 import AuthApi from "../../services/Auth.api";
 import UserApi from "../../services/User.api";
+import Swal from "sweetalert2";
+import BackButton from "../../components/buttons/back.component";
 
 export default class ForumByUuidPage extends React.Component {
   constructor(props) {
@@ -24,7 +26,7 @@ export default class ForumByUuidPage extends React.Component {
         const user = Storage.getUserInfo();
 
         UserApi.getByEmail(user.email, token)
-          .then((user) => (this.loggedUser = user[0]))
+          .then((user) => (this.loggedUser = user))
           .catch(() => (this.loggedUser = {}))
           .finally(() => this.forceUpdate());
       })
@@ -46,7 +48,15 @@ export default class ForumByUuidPage extends React.Component {
       this.loggedUser.uuid
     );
 
-    console.log(res);
+    console.log("submitChat", res);
+    if (!res) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong!",
+      });
+    }
+    window.location.reload();
   };
 
   render() {
@@ -58,6 +68,7 @@ export default class ForumByUuidPage extends React.Component {
       <div className="full_size parent_div">
         <BasicHeaderComponent />
         <div className="forum_box">
+          <BackButton to="/forum" />
           <div className="forum_header">
             <div className="forum_title">{this.forum.name}</div>
             <div className="forum_description">{this.forum.description}</div>

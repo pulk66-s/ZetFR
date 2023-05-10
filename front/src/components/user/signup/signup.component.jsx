@@ -99,7 +99,7 @@ export default class SignupComponent extends React.Component {
             />
           </div>
           <div className="submit_btn">
-            <button className="btn btn-primary">LogIn</button>
+            <button className="btn btn-primary">SignUp</button>
           </div>
         </form>
         <div className="signup_div">

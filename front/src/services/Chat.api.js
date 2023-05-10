@@ -18,7 +18,7 @@ class ChatApi extends BaseApi {
 
     async createChat(content, forumUuid, creatorUuid) {
         try {
-            const res = await this.post(`/`, {
+            await this.post(`/`, {
                 content: content,
                 forum: {
                     uuid: forumUuid
