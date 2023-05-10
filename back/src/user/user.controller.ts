@@ -69,15 +69,10 @@ export class UserController {
   }
 
   @Delete('/')
-  async deleteUser(@Body() filter: UserFilterDto): Promise<User> {
-    const users: User[] = await this.userService.getUsers(filter);
-
-    if (users.length === 0) {
-      throw new Error('User not found');
-    }
-
-    const user: User = users[0];
-
-    return await this.userService.deleteUser(user);
+  async deleteUser(
+    @Body() filter: UserFilterDto,
+    @Query('force') forced: boolean,
+  ): Promise<User[]> {
+    return await this.userService.deleteUser(filter, forced);
   }
 }

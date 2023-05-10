@@ -43,4 +43,9 @@ export class User {
   @OneToMany(() => Chat, (chat) => chat.creator)
   @JoinTable()
   chats: Chat[];
+
+  @Column({
+    default: false,
+  })
+  archived: boolean;
 }

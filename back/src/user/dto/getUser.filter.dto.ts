@@ -1,4 +1,10 @@
-import { IsEmail, IsOptional, IsString, IsUUID } from 'class-validator';
+import {
+  IsBoolean,
+  IsEmail,
+  IsOptional,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 import { Role } from 'src/role/role.entity';
 
 export class UserFilterDto {
@@ -15,5 +21,10 @@ export class UserFilterDto {
   email: string;
 
   @IsString({ each: true })
+  @IsOptional()
   roles: Role[];
+
+  @IsOptional()
+  @IsBoolean()
+  archived: boolean;
 }

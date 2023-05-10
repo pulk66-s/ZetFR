@@ -38,6 +38,13 @@ export class UserService {
     };
   }
 
+  fillDefaultUserFilter(filter: UserFilterDto): UserFilterDto {
+    return {
+      ...filter,
+      archived: filter.archived || false,
+    };
+  }
+
   async getAllUsers(queryParam: UserQueryParamDto): Promise<User[]> {
     queryParam = this.fillDefaultQueryParams(queryParam);
 
@@ -85,6 +92,8 @@ export class UserService {
     filter: UserFilterDto,
     queryParam: UserQueryParamDto = undefined,
   ): Promise<User[]> {
+    filter = this.fillDefaultUserFilter(filter);
+
     if (queryParam === undefined) {
       return await this.userRepository.find({
         where: filter,
@@ -107,12 +116,19 @@ export class UserService {
   }
 
   async updateUser(filter: UserFilterDto, user: User): Promise<User[]> {
+    filter = this.fillDefaultUserFilter(filter);
+
     user = this.encryptPassword(user as User);
     await this.userRepository.update(filter, user);
     return this.getUsers(filter);
   }
 
-  async deleteUser(user: User): Promise<User> {
-    return await this.userRepository.remove(user);
+  async deleteUser(filter: UserFilterDto, forced = false): Promise<User[]> {
+    if (forced) {
+      return await this.userRepository.remove(await this.getUsers(filter));
+    }
+    return await this.updateUser(filter, {
+      archived: true,
+    } as User);
   }
 }
