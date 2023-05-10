@@ -33,6 +33,20 @@ class AuthApi extends BaseApi {
             return false;
         }
     }
+
+    async haveAccessToAdminPanel(token) {
+        try {
+            console.log("token", token);
+            await this.post('/access/admin_panel', {
+                token: token
+            })
+
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
+        }
+    }
 }
 
 const authApi = new AuthApi();

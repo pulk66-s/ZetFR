@@ -13,7 +13,7 @@ class UserApi extends BaseApi {
         }
 
         try {
-            const response = await this.post("/", user);
+            const response = await this.post("/create", user);
 
             console.log(response);
             return true;
@@ -25,12 +25,11 @@ class UserApi extends BaseApi {
 
     async getByEmail(email, token) {
         try {
-            const response = await this.get("/", {
+            const response = await this.post("/", {
                 email: email
             }, token);
 
-            console.log("response", response);
-            return response;
+            return response.data[0];
         } catch (error) {
             console.log(error);
             return {};
@@ -39,7 +38,7 @@ class UserApi extends BaseApi {
 
     async getUsers(token, page = 1, pageSize = 10) {
         try {
-            const res = await this.get(`/?$page=${page}&page_size=${pageSize}`, {}, token);
+            const res = await this.post(`/?$page=${page}&page_size=${pageSize}`, {}, token);
 
             return res.data;
         } catch (err) {

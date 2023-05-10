@@ -40,11 +40,8 @@ export default class LoginComponent extends React.Component {
     const response = await AuthApi.login(this.state.email, this.state.password);
 
     if (response && response.token) {
-      const user = (
-        await UserApi.getByEmail(this.state.email, response.token)
-      )[0];
+      const user = await UserApi.getByEmail(this.state.email, response.token)
 
-      console.log("response", response);
       Storage.setLoginToken(response.token);
       Storage.setUserInfo(user);
       window.location.href = "/forum";

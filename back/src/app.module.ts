@@ -55,7 +55,7 @@ export class AppModule implements NestModule {
     consumer
       .apply(AuthMiddleware)
       .exclude({
-        path: '/user',
+        path: '/user/create',
         method: RequestMethod.POST,
       })
       .forRoutes(UserController);

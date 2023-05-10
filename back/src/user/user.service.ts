@@ -117,10 +117,13 @@ export class UserService {
 
   async updateUser(filter: UserFilterDto, user: User): Promise<User[]> {
     filter = this.fillDefaultUserFilter(filter);
+    user = this.encryptPassword(user);
 
-    user = this.encryptPassword(user as User);
-    await this.userRepository.update(filter, user);
-    return this.getUsers(filter);
+    const users: User[] = await this.getUsers(filter);
+    users.forEach((userToUpdate) => {
+      Object.assign(userToUpdate, user);
+    });
+    return await this.userRepository.save(users);
   }
 
   async deleteUser(filter: UserFilterDto, forced = false): Promise<User[]> {

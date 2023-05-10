@@ -19,7 +19,7 @@ import { UserQueryParamDto } from './dto/userQueryParam.dto';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('/')
+  @Post('/')
   async getUser(
     @Body() filter: UserFilterDto,
     @Query('page') page: number,
@@ -55,7 +55,7 @@ export class UserController {
     return await this.userService.getUserByName(name);
   }
 
-  @Post('/')
+  @Post('/create')
   async createUser(@Body() user: CreateUserDto): Promise<User> {
     return await this.userService.createUser(user);
   }

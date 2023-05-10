@@ -16,4 +16,9 @@ export class AuthController {
   async validUsertoken(@Body() token: ValidUserDto) {
     return await this.authService.validUserToken(token.token);
   }
+
+  @Post('/access/admin_panel')
+  async haveAccessToAdminPanel(@Body() token: ValidUserDto) {
+    return await this.authService.haveAccessToAdminPanel(token.token);
+  }
 }

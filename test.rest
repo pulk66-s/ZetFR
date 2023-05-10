@@ -2,10 +2,10 @@ GET http://localhost:3000/
 ###
 GET http://localhost:3000/user
 ### 
-GET http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjYxMDkyMWYtYjIxYy00ZGNjLTlmYmItN2EzYmFlNTU0YzM1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTI4NjIsImV4cCI6MTY4Mzc1NjQ2Mn0.pkkww5AbytUYjitnaPMfz11uSxGNlI_sCr3cu8XFLiU
-###
 POST http://localhost:3000/user
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZjllMDBhN2MtMjAwOC00NDg4LTlmZDUtNDVkMWFkNTRhNDQ4IiwibmFtZSI6Imh1Z28iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTkzNjQsImV4cCI6MTY4Mzc2Mjk2NH0.ulLz_PWGrWzTkSys4jWorMaHmIZnda5seRVeC8Wt7QU
+###
+POST http://localhost:3000/user/create
 Content-Type: application/json
 
 {
@@ -20,7 +20,7 @@ Content-Type: application/json
 {   
     "name": "John2",
     "password": "123456",
-    "email": "hugo.marrasse@epitech.eu"
+    "email": "hugo2.marrasse@epitech.eu"
 }
 ###
 POST http://localhost:3000/user
@@ -39,35 +39,38 @@ Content-Type: application/json
 ###
 GET http://localhost:3000/user/
 ###
-GET http://localhost:3000/user/
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjYxMDkyMWYtYjIxYy00ZGNjLTlmYmItN2EzYmFlNTU0YzM1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTI4NjIsImV4cCI6MTY4Mzc1NjQ2Mn0.pkkww5AbytUYjitnaPMfz11uSxGNlI_sCr3cu8XFLiU
+GET http://localhost:3000/user/?filter={"email": "hugo.marrasse@epitech.eu"}
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiODIzZTdmMzAtN2MzMy00NDFjLTgxMGItMTBmNWYzYTM5NmZiIiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTY0NjEsImV4cCI6MTY4Mzc2MDA2MX0.bwNRbs0SSaB_tKoTA7BgVc_1GmhVN2FaYAPZ2SLn-tA
 Content-Type: application/json
 
 {
-    "archived": true
+    "email": "hugo.marrasse@epitech.eu"
 }
 ###
 GET http://localhost:3000/user/3ec45853-8d20-413a-b252-d44391c8c434
 ###
-GET http://localhost:3000/user/name/John
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMDkwOThiYzQtNDA2Ni00OTIxLTk3ZTgtMzAwYjgzNmRiNTA5IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTI1NTMsImV4cCI6MTY4Mzc1NjE1M30.-PvL5hjmtih9_eoik_24T4J13yCeBn6J2jEi5yW1lp4
+GET http://localhost:3000/user/
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZDdmMGIwMTMtOWI0Mi00NmZjLThhYWEtZDg4YWZiOGM2YzViIiwibmFtZSI6Imh1Z28iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTgyMDAsImV4cCI6MTY4Mzc2MTgwMH0.IM99pjE_DitWthqbmVfOP6YZQnSfRUvt9hGkF_KLEnU
 ###
 PUT http://localhost:3000/user/
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZjllMDBhN2MtMjAwOC00NDg4LTlmZDUtNDVkMWFkNTRhNDQ4IiwibmFtZSI6Imh1Z28iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTkzNjQsImV4cCI6MTY4Mzc2Mjk2NH0.ulLz_PWGrWzTkSys4jWorMaHmIZnda5seRVeC8Wt7QU
 Content-Type: application/json
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjYxMDkyMWYtYjIxYy00ZGNjLTlmYmItN2EzYmFlNTU0YzM1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTI4NjIsImV4cCI6MTY4Mzc1NjQ2Mn0.pkkww5AbytUYjitnaPMfz11uSxGNlI_sCr3cu8XFLiU
 
 {
     "filter": {
-        "name": "John",
-        "archived": true
+        "uuid": "f9e00a7c-2008-4488-9fd5-45d1ad54a448"
     },
     "user": {
-        "archived": false
+        "roles": [
+            {
+                "uuid": "c5fe7c18-a7a4-4521-a799-51d5fc0056fd"
+            }
+        ]
     }
 }
 ###
 GET http://localhost:3000/user/
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjYxMDkyMWYtYjIxYy00ZGNjLTlmYmItN2EzYmFlNTU0YzM1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTI4NjIsImV4cCI6MTY4Mzc1NjQ2Mn0.pkkww5AbytUYjitnaPMfz11uSxGNlI_sCr3cu8XFLiU
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYTdjMmQwZjctMDRmZC00MDliLTg5YTUtMTk2MzYwYzRkMDQxIiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTQ4NjIsImV4cCI6MTY4Mzc1ODQ2Mn0.NyhzeCBuIIfyvVVx0KNt_E1VElFOh1iWlyoMVukakwY
 ###
 DELETE http://localhost:3000/user/?force=true
 Content-Type: application/json
@@ -85,7 +88,7 @@ POST http://localhost:3000/role
 Content-Type: application/json
 
 {
-    "name": "admin"
+    "name": "SUPER_ADMIN"
 }
 ###
 POST http://localhost:3000/role
@@ -233,4 +236,11 @@ Content-Type: application/json
 
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNzM0NWVhYTgtYjJmYy00MmU3LTg3YmMtMzQ5OWNjOTAxNjcwIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM2NjYwODUsImV4cCI6MTY4MzY2OTY4NX0.BzKLbZopkvypFjvWyfGL-gKy_DWHoY395M4MidvHZgw"
-}   
+}
+###
+POST http://localhost:3000/auth/access/admin_panel
+Content-Type: application/json
+
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZDIyYzQ4YmYtMmY2MS00MGIwLWFhYjgtYmUwNTlhMzc1NjJjIiwibmFtZSI6IkpvaG4yIiwiZW1haWwiOiJodWdvMi5tYXJyYXNzZUBlcGl0ZWNoLmV1IiwiYXJjaGl2ZWQiOmZhbHNlLCJyb2xlcyI6W10sImlhdCI6MTY4Mzc1NTM0NiwiZXhwIjoxNjgzNzU4OTQ2fQ.5jnOdKPEGhKJxgZS6ioJaEwZp4RnaquBXgGjEmZn9LI"
+}

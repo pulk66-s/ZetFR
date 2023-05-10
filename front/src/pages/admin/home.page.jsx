@@ -1,6 +1,28 @@
 import "./home.page.css";
+import authApi from "../../services/Auth.api";
+import Storage from "../../services/Storage";
+import { useEffect, useState } from "react";
 
 function AdminHomePage() {
+  let [access, setAccess] = useState(false);
+  const token = Storage.getLoginToken();
+
+  useEffect(() => {
+    const fetchData = async (token) => {
+      try {
+        const res = await authApi.haveAccessToAdminPanel(token);
+
+        setAccess(res);
+      } catch (err) {
+        console.log(err);
+        setAccess(false);
+      }
+    };
+    fetchData(token);
+  }, [token]);
+  if (!access) {
+    return <div></div>;
+  }
   return (
     <div className="admin_home_parent">
       <div></div>

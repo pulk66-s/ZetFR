@@ -6,21 +6,29 @@ export default class Api {
     }
 
     async get(endpoint, body = {}, token = undefined) {
-        let headers = {};
+        let headers = {
+            'Content-Type': 'application/json'
+        };
 
         if (token) {
             headers['Authorization'] = token;
         }
 
+        console.log("data", body);
         const response = await axios.get(this.url + endpoint, {
             headers: headers,
-            params: body
+            data: body
         });
         return response.data;
     }
 
-    async post(endpoint, body = {}) {
-        const response = await axios.post(this.url + endpoint, body);
+    async post(endpoint, body = {}, token = "") {
+        const response = await axios.post(this.url + endpoint, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token
+            }
+        });
         return response.data;
     }
 
