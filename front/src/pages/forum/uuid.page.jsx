@@ -39,7 +39,7 @@ export default class ForumByUuidPage extends React.Component {
 
   submitChat = async (value) => {
     console.log(value);
-    console.log("submit", value, this.forum, this.loggedUser)
+    console.log("submit", value, this.forum, this.loggedUser);
     const res = await ChatApi.createChat(
       value,
       this.forum.uuid,
@@ -52,27 +52,27 @@ export default class ForumByUuidPage extends React.Component {
   render() {
     console.log(this.forum);
     if (!this.forum) {
-      return <div className="full_size contouring_blue">Loading...</div>;
+      return <div className="full_size">Loading...</div>;
     }
     return (
-      <div className="full_size contouring_blue parent_div">
+      <div className="full_size parent_div">
         <BasicHeaderComponent />
-        <div className="forum_box contouring_red">
-          <div className="forum_header contouring_blue">
+        <div className="forum_box">
+          <div className="forum_header">
             <div className="forum_title">{this.forum.name}</div>
             <div className="forum_description">{this.forum.description}</div>
             <div className="forum_creator">
-              Creator: {this.forum.creator?.name ?? "Unknown"}
+              créer par {this.forum.creator?.name ?? "Unknown"}
             </div>
           </div>
-          <div className="chat_box contouring_blue">
+          <div className="chat_box">
             {this.forum.chats?.map((chat) => (
               <BasicChatComponent uuid={chat.uuid} />
             ))}
-            <RichChatEditor
-              onSubmit={this.submitChat}
-              className="contouring_yellow"
-            />
+            <div className="question_creation">
+              <h4>Tu veux participer à la discussion ?</h4>
+            </div>
+            <RichChatEditor onSubmit={this.submitChat} />
           </div>
         </div>
       </div>

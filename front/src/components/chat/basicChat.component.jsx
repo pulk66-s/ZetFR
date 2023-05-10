@@ -21,7 +21,7 @@ export default class BasicChatComponent extends React.Component {
     return (
       <div className="chat_content_box">
         <div className="chat_content_top">
-          <p>{this.chat.creator.name}</p>
+          <p>{this.chat.creator.name}:</p>
         </div>
         <div className="chat_content_bottom">
           <p dangerouslySetInnerHTML={{ __html: this.chat.content }}></p>
