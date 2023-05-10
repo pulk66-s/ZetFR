@@ -1,5 +1,6 @@
 import React from "react";
 import ChatApi from "../../services/Chat.api";
+import "./basicChat.component.css";
 
 export default class BasicChatComponent extends React.Component {
   constructor(props) {
@@ -15,14 +16,16 @@ export default class BasicChatComponent extends React.Component {
 
   render() {
     if (!this.chat) {
-        return <div>Chat not found</div>;
+      return <div>Chat not found</div>;
     }
     return (
-      <div>
-        <h1>Basic Chat</h1>
-        <p>uuid: {this.chat.uuid}</p>
-        <p>content: {this.chat.content}</p>
-        <p>creator: {this.chat.creator.name}</p>
+      <div className="chat_content_box">
+        <div className="chat_content_top">
+          <p>{this.chat.creator.name}</p>
+        </div>
+        <div className="chat_content_bottom">
+          <p dangerouslySetInnerHTML={{ __html: this.chat.content }}></p>
+        </div>
       </div>
     );
   }

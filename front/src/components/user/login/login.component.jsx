@@ -3,6 +3,7 @@ import SignupComponent from "../signup/signup.component";
 import "./login.component.css";
 import AuthApi from "../../../services/Auth.api";
 import Storage from "../../../services/Storage";
+import Swal from "sweetalert2";
 
 export default class LoginComponent extends React.Component {
   constructor(props) {
@@ -37,10 +38,18 @@ export default class LoginComponent extends React.Component {
 
     const response = await AuthApi.login(this.state.email, this.state.password);
 
-    if (response) {
+    if (response && response.token) {
+      console.log("response", response);
       Storage.setLoginToken(response.token);
+      Storage.setUserInfo(this.state.email);
       window.location.href = "/forum";
+      return;
     }
+    Swal.fire({
+      icon: "error",
+      title: "Oops...",
+      text: "Login failed!",
+    });
   };
 
   isLoginComponent = () => {
@@ -69,7 +78,9 @@ export default class LoginComponent extends React.Component {
           </div>
         </form>
         <div className="signup_div">
-          <a onClick={this.changeSignup} className="black">Sign Up</a>
+          <a onClick={this.changeSignup} className="black">
+            Sign Up
+          </a>
         </div>
       </div>
     );

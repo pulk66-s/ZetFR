@@ -9,11 +9,29 @@ class ChatApi extends BaseApi {
         try {
             const res = await this.get(`/${uuid}`);
 
-            console.log("res", res);
             return res;
         } catch (err) {
             console.log(err);
             return {};
+        }
+    }
+
+    async createChat(content, forumUuid, creatorUuid) {
+        try {
+            const res = await this.post(`/`, {
+                content: content,
+                forum: {
+                    uuid: forumUuid
+                },
+                creator: {
+                    uuid: creatorUuid
+                }
+            });
+
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
         }
     }
 }

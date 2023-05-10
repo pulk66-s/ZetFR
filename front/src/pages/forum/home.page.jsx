@@ -27,11 +27,11 @@ export default class HomeForumComponent extends React.Component {
   }
 
   createForum = (forum) => {
-    console.log(forum);
+    console.log("forum", forum);
     return (
       <div className="box_forum">
         <div className="forum_left">
-          <div>Creator: {forum.creator ?? "Unknown"}</div>
+          <div>Creator: {forum.creator.name}</div>
         </div>
         <div className="forum_right">
           <div className="forum_name">
@@ -48,13 +48,16 @@ export default class HomeForumComponent extends React.Component {
       window.location.href = "/user/disconnected";
       return <div></div>;
     }
+
     return (
       <div className="parent_div">
         <BasicHeaderComponent />
         <div className="forum_body">
           <h1>Latest Forums</h1>
           <div className="forum_list">
-            {this.forums.map((forum) => this.createForum(forum))}
+            {this.forums.map((forum) => (
+              <div>{this.createForum(forum)}</div>
+            ))}
           </div>
         </div>
       </div>

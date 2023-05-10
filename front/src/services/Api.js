@@ -5,8 +5,17 @@ export default class Api {
         this.url = 'http://localhost:3000/' + endpoint;
     }
 
-    async get(endpoint, body = {}) {
-        const response = await axios.get(this.url + endpoint, body);
+    async get(endpoint, body = {}, token = undefined) {
+        let headers = {};
+
+        if (token) {
+            headers['Authorization'] = token;
+        }
+
+        const response = await axios.get(this.url + endpoint, {
+            headers: headers,
+            params: body
+        });
         return response.data;
     }
 

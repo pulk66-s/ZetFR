@@ -22,6 +22,20 @@ class UserApi extends BaseApi {
             return false;
         }
     }
+
+    async getByEmail(email, token) {
+        try {
+            const response = await this.get("/", {
+                email: email
+            }, token);
+
+            console.log("response", response);
+            return response;
+        } catch (error) {
+            console.log(error);
+            return {};
+        }
+    }
 }
 
 const userApi = new UserApi();

@@ -12,7 +12,6 @@ class AuthApi extends BaseApi {
                 password: password
             })
 
-            console.log("res", res);
             return {
                 token: res.token,
             }

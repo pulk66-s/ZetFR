@@ -55,9 +55,14 @@ body {
     display: flex;
     flex-direction: column;
     background-color: #101010;
+    padding-bottom: 10px;
 }
 
 .forum_header {
     width: 100%;
     height: 20%;
+}
+
+.contouring_yellow {
+    border: 1px solid yellow;
 }

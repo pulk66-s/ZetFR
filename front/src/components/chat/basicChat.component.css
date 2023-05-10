@@ -1,0 +1,25 @@
+.chat_content_box {
+    background-color: grey;
+    border-radius: 20px;
+    border: 1px solid red;
+    width: min-content;
+    height: min-content;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat_content_box > div {
+    border: 1px solid blue;
+}
+
+.chat_content_top {
+    text-align: right;
+}
+
+
+p,
+h1 {
+    margin: 0;
+    padding: 0;
+}
