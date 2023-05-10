@@ -22,7 +22,9 @@ export class Forum {
   @Column()
   description: string;
 
-  @ManyToOne(() => User, (user) => user.forums)
+  @ManyToOne(() => User, (user) => user.forums, {
+    nullable: false,
+  })
   @JoinTable()
   creator: User;
 

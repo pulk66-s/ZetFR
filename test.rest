@@ -3,7 +3,7 @@ GET http://localhost:3000/
 GET http://localhost:3000/user
 ### 
 GET http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYjM5MDc3N2MtYmMxYi00ZThhLTk4MDUtODQ0MDdiNGUxOGI2IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsInJvbGVzIjpbXSwiaWF0IjoxNjgzNjY0ODg5LCJleHAiOjE2ODM2Njg0ODl9.HKndkAOye3caMO8vckQu835SAENHm_Nt6mNgCqAZZ_A
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiOTg5MjRhMGUtYTY2My00MzY1LTg1YmUtMWFkYTc1MzZmMWVmIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM3MzMwNTUsImV4cCI6MTY4MzczNjY1NX0.3AatV-0oPQYVIf1MdLgReh7QW6Tlpu_RB0N8vrhSMKE
 ###
 POST http://localhost:3000/user
 Content-Type: application/json
@@ -17,7 +17,7 @@ Content-Type: application/json
 POST http://localhost:3000/user
 Content-Type: application/json
 
-{
+{   
     "name": "John2",
     "password": "123456",
     "email": "hugo.marrasse@epitech.eu"
@@ -40,11 +40,11 @@ Content-Type: application/json
 GET http://localhost:3000/user/
 ###
 GET http://localhost:3000/user/
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNWI4YjZhZDgtZWYzZi00YzA5LTkxYWMtY2NmNjVlOTAxMzNhIiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsInJvbGVzIjpbXSwiaWF0IjoxNjgzNjc2NDUyLCJleHAiOjE2ODM2ODAwNTJ9.k5BauhdukhZhfySk4OoFcNMe-oQB1X5oHKzLbtc8fO4
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiOTg5MjRhMGUtYTY2My00MzY1LTg1YmUtMWFkYTc1MzZmMWVmIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwicm9sZXMiOltdLCJpYXQiOjE2ODM3MzMwNTUsImV4cCI6MTY4MzczNjY1NX0.3AatV-0oPQYVIf1MdLgReh7QW6Tlpu_RB0N8vrhSMKE
 Content-Type: application/json
 
 {
-    "name": "John"
+    "email": "jean@gmail.com"
 }
 ###
 GET http://localhost:3000/user/3ec45853-8d20-413a-b252-d44391c8c434
@@ -131,7 +131,10 @@ Content-Type: application/json
 
 {
     "name": "forum1",
-    "description": "description1"
+    "description": "description1",
+    "creator": {
+        "uuid": "49bb02cd-b9aa-4718-9974-5a183d2230bb"
+    }
 }
 ###
 POST http://localhost:3000/forum
@@ -194,12 +197,12 @@ POST http://localhost:3000/chat
 Content-Type: application/json
 
 {
-    "content": "content5",
+    "content": "content4",
     "forum": {
-        "uuid": "028d9307-889e-4ee1-bd5d-8326b977fd7b"
+        "uuid": "d60c15e6-e403-4f76-879b-e06c5fb2ea4c"
     },
     "creator": {
-        "uuid": "5b8b6ad8-ef3f-4c09-91ac-ccf65e90133a"
+        "uuid": "49bb02cd-b9aa-4718-9974-5a183d2230bb"
     }
 }
 ###

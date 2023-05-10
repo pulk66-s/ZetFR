@@ -26,6 +26,24 @@ class ForumApi extends BaseApi {
             return {}
         }
     }
+
+    async createForum(name, description, creatorUuid) {
+        try {
+            const res = await this.post('/', {
+                name: name,
+                description: description,
+                creator: {
+                    uuid: creatorUuid
+                }
+            });
+
+            console.log("createForum", res);
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
+        }
+    }
 }
 
 let forumApi = new ForumApi();

@@ -1,0 +1,19 @@
+.create_forum_parent {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid red;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.create_forum_main {
+    width: 50%;
+    border: 1px solid blue;
+}
+
+.create_forum_main > h1 {
+    text-align: center;
+}

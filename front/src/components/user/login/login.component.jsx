@@ -4,6 +4,7 @@ import "./login.component.css";
 import AuthApi from "../../../services/Auth.api";
 import Storage from "../../../services/Storage";
 import Swal from "sweetalert2";
+import UserApi from "../../../services/User.api";
 
 export default class LoginComponent extends React.Component {
   constructor(props) {
@@ -39,9 +40,13 @@ export default class LoginComponent extends React.Component {
     const response = await AuthApi.login(this.state.email, this.state.password);
 
     if (response && response.token) {
+      const user = (
+        await UserApi.getByEmail(this.state.email, response.token)
+      )[0];
+
       console.log("response", response);
       Storage.setLoginToken(response.token);
-      Storage.setUserInfo(this.state.email);
+      Storage.setUserInfo(user);
       window.location.href = "/forum";
       return;
     }

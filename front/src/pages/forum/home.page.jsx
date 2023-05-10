@@ -50,14 +50,25 @@ export default class HomeForumComponent extends React.Component {
     }
 
     return (
-      <div className="parent_div">
+      <div>
         <BasicHeaderComponent />
-        <div className="forum_body">
-          <h1>Latest Forums</h1>
-          <div className="forum_list">
-            {this.forums.map((forum) => (
-              <div>{this.createForum(forum)}</div>
-            ))}
+        <div className="columns">
+          <div className="left_column">
+            <a href="/forum/create">
+              <button className="btn btn-secondary create_forum_btn">
+                Create a forum
+              </button>
+            </a>
+          </div>
+          <div className="parent_div">
+            <div className="forum_body">
+              <h1>Latest Forums</h1>
+              <div className="forum_list">
+                {this.forums.map((forum) => (
+                  <div>{this.createForum(forum)}</div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

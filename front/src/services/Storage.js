@@ -7,10 +7,8 @@ class Storage {
         return localStorage.getItem('loginToken');
     }
 
-    setUserInfo(email) {
-        localStorage.setItem('user', JSON.stringify({
-            email: email
-        }));
+    setUserInfo(user) {
+        localStorage.setItem('user', JSON.stringify(user));
     }
 
     getUserInfo() {
