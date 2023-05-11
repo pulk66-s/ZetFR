@@ -9,6 +9,8 @@ import {
 import { Role } from '../role/role.entity';
 import { Forum } from 'src/forum/forum.entity';
 import { Chat } from 'src/chat/chat.entity';
+import { ReportForum } from 'src/report/forum/report.forum.entity';
+import { ReportChat } from 'src/report/chat/report.chat.entity';
 
 @Entity()
 export class User {
@@ -48,4 +50,11 @@ export class User {
     default: false,
   })
   archived: boolean;
+
+  @OneToMany(() => ReportForum, (reportForum) => reportForum.creator)
+  @JoinTable()
+  reportsForum: ReportForum[];
+
+  @OneToMany(() => ReportChat, (reportChat) => reportChat.creator)
+  reportsChat: ReportChat[];
 }

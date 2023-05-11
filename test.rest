@@ -3,7 +3,7 @@ GET http://localhost:3000/
 GET http://localhost:3000/user
 ### 
 POST http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZjllMDBhN2MtMjAwOC00NDg4LTlmZDUtNDVkMWFkNTRhNDQ4IiwibmFtZSI6Imh1Z28iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM3NTkzNjQsImV4cCI6MTY4Mzc2Mjk2NH0.ulLz_PWGrWzTkSys4jWorMaHmIZnda5seRVeC8Wt7QU
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNzJjNzQ5NTctMjk1MC00YmI1LTliYjgtNDU2YmI4YmNjMzE1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM4MTg2MTEsImV4cCI6MTY4MzgyMjIxMX0.YHd-XDiosaRNW41zeQKfduCES8asPAdthAE33rTvxMY
 ###
 POST http://localhost:3000/user/create
 Content-Type: application/json
@@ -141,7 +141,7 @@ Content-Type: application/json
     "name": "forum1",
     "description": "description1",
     "creator": {
-        "uuid": "49bb02cd-b9aa-4718-9974-5a183d2230bb"
+        "uuid": "27b2c56e-632f-4bee-b8c5-1b2fe3e2c9af"
     }
 }
 ###
@@ -207,10 +207,10 @@ Content-Type: application/json
 {
     "content": "content4",
     "forum": {
-        "uuid": "d60c15e6-e403-4f76-879b-e06c5fb2ea4c"
+        "uuid": "7f9892a9-cfcf-497d-a577-5c6cabc709b9"
     },
     "creator": {
-        "uuid": "49bb02cd-b9aa-4718-9974-5a183d2230bb"
+        "uuid": "6bb7d998-a1c4-4a2f-803b-6f3c6e90f6e0"
     }
 }
 ###
@@ -244,3 +244,20 @@ Content-Type: application/json
 {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiZDIyYzQ4YmYtMmY2MS00MGIwLWFhYjgtYmUwNTlhMzc1NjJjIiwibmFtZSI6IkpvaG4yIiwiZW1haWwiOiJodWdvMi5tYXJyYXNzZUBlcGl0ZWNoLmV1IiwiYXJjaGl2ZWQiOmZhbHNlLCJyb2xlcyI6W10sImlhdCI6MTY4Mzc1NTM0NiwiZXhwIjoxNjgzNzU4OTQ2fQ.5jnOdKPEGhKJxgZS6ioJaEwZp4RnaquBXgGjEmZn9LI"
 }
+###
+GET http://localhost:3000/report/forum
+###
+POST http://localhost:3000/report/forum
+Content-Type: application/json
+
+{
+    "creator": {
+        "uuid": "27b2c56e-632f-4bee-b8c5-1b2fe3e2c9af"
+    },
+    "forum": {
+        "uuid": "e78519e7-7ffe-4a9b-b5cf-842245682fdc"
+    },
+    "content": "C'est un forum de merde"
+}
+###
+GET http://localhost:3000/report/chat

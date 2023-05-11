@@ -14,3 +14,38 @@ h1 {
     margin: 0;
     padding: 0;
 }
+
+.chat_content_box * {
+    border: 1px solid red;
+}
+
+.chat_content_top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat_content_top i:hover {
+    cursor: pointer;
+}
+
+.chat_content_parent {
+    display: flex;
+    float: left;
+}
+
+.chat_content_parent .options {
+    background-color: grey;
+    height: 100%;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.chat_content_parent .options i:hover {
+    cursor: pointer;
+}
+
+.chat_content_parent .options i {
+    color: red;
+}

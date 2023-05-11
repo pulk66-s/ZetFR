@@ -23,6 +23,10 @@ import { AuthMiddleware } from './middleware/auth.middleware';
 import { UserController } from './user/user.controller';
 import { ConfigModule } from '@nestjs/config';
 import configuration from 'config/configuration';
+import { ReportForumModule } from './report/forum/report.forum.module';
+import { ReportForum } from './report/forum/report.forum.entity';
+import { ReportChat } from './report/chat/report.chat.entity';
+import { ReportChatModule } from './report/chat/report.chat.module';
 
 @Module({
   imports: [
@@ -33,7 +37,7 @@ import configuration from 'config/configuration';
       username: 'root',
       password: '123456',
       database: 'ZetFR',
-      entities: [User, Role, Forum, Chat, Tag],
+      entities: [User, Role, Forum, Chat, Tag, ReportForum, ReportChat],
       synchronize: true,
     }),
     UserModule,
@@ -43,6 +47,8 @@ import configuration from 'config/configuration';
     TagModule,
     AuthModule,
     JWTModule,
+    ReportForumModule,
+    ReportChatModule,
     ConfigModule.forRoot({
       load: [configuration],
     }),

@@ -33,40 +33,6 @@ body {
     height: 100%;
 }
 
-.box_forum {
-    border: 1px solid grey;
-    margin-bottom: 10px;
-    display: flex;
-    flex-direction: row;
-}
-
-.forum_name {
-    text-align: right;
-    font-size: 24px;
-}
-
-.forum_description {
-    font-size: 14px;
-}
-
-.forum_left {
-    width: 20%;
-    height: 100%;
-    padding: 10px;
-}
-
-.forum_right {
-    border-left: 1px solid grey;
-    width: 80%;
-    height: 100%;
-    padding: 5px;
-}
-
-.forum_name>a {
-    text-decoration: none;
-    color: white;
-}
-
 .forum_header_box {
     display: flex;
     flex-direction: row;

@@ -4,12 +4,10 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    border: 1px solid red;
 }
 
 .admin_user_page>.main {
     width: 90%;
-    border: 1px solid blue;
 }
 
 .admin_user_page>.main>.title>h1 {
@@ -17,6 +15,5 @@
 }
 
 .admin_user_page>.main>.table {
-    border: 1px solid green;
     margin-top: 20%;
 }

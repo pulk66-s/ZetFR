@@ -4,6 +4,7 @@ import Storage from "../../services/Storage";
 import AuthApi from "../../services/Auth.api";
 import ForumApi from "../../services/Forum.api";
 import BasicHeaderComponent from "../../components/headers/basicHeader.component";
+import ForumPreviewComponent from "../../components/forum/preview.component";
 
 export default class HomeForumComponent extends React.Component {
   constructor(props) {
@@ -25,23 +26,6 @@ export default class HomeForumComponent extends React.Component {
       .catch((err) => (this.forums = []))
       .finally(() => this.forceUpdate());
   }
-
-  createForum = (forum) => {
-    console.log("forum", forum);
-    return (
-      <div className="box_forum">
-        <div className="forum_left">
-          <div>Creator: {forum.creator.name}</div>
-        </div>
-        <div className="forum_right">
-          <div className="forum_name">
-            <a href={`/forum/${forum.uuid}`}>{forum.name}</a>
-          </div>
-          <div className="forum_description">{forum.description}</div>
-        </div>
-      </div>
-    );
-  };
 
   render = () => {
     if (this.isLogged === false) {
@@ -65,7 +49,7 @@ export default class HomeForumComponent extends React.Component {
               <h1>Latest Forums</h1>
               <div className="forum_list">
                 {this.forums.map((forum) => (
-                  <div>{this.createForum(forum)}</div>
+                  <ForumPreviewComponent forum={forum} />
                 ))}
               </div>
             </div>

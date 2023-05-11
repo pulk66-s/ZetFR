@@ -11,6 +11,13 @@ export class ChatService {
     @InjectRepository(Chat) private readonly chatRepository: Repository<Chat>,
   ) {}
 
+  updateDefaultChatFilter(chatFilter: ChatFilterDto): ChatFilterDto {
+    return {
+      ...chatFilter,
+      archived: chatFilter.archived ?? false,
+    };
+  }
+
   async getAllChats(): Promise<Chat[]> {
     return await this.chatRepository.find({
       relations: ['creator', 'forum'],
@@ -18,6 +25,8 @@ export class ChatService {
   }
 
   async getChats(filter: ChatFilterDto): Promise<Chat[]> {
+    filter = this.updateDefaultChatFilter(filter);
+
     return await this.chatRepository.find({
       where: filter,
       relations: ['creator', 'forum'],
@@ -36,6 +45,8 @@ export class ChatService {
   }
 
   async updateChat(filter: ChatFilterDto, chat: Chat): Promise<Chat[]> {
+    filter = this.updateDefaultChatFilter(filter);
+
     const chats: Chat[] = await this.getChats(filter);
 
     await this.chatRepository.update(filter, chat);
@@ -43,6 +54,8 @@ export class ChatService {
   }
 
   async deleteChat(filter: ChatFilterDto): Promise<Chat[]> {
+    filter = this.updateDefaultChatFilter(filter);
+
     return await this.chatRepository.remove(await this.getChats(filter));
   }
 }

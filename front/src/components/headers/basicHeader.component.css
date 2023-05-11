@@ -13,7 +13,6 @@
 }
 
 .header_div>header>div {
-    border: 1px solid red;
     height: 100%;
     width: 100%;
     align-items: center;
@@ -40,7 +39,6 @@
 
 .header_div>header>.rules {
     width: 50%;
-    margin-left: 25%;
 }
 
 .header_div>header>.options>button>a {

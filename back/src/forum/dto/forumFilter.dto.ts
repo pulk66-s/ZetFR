@@ -16,4 +16,7 @@ export class ForumFilterDto {
 
   @IsOptional()
   tags: Tag[];
+
+  @IsOptional()
+  archived: boolean;
 }

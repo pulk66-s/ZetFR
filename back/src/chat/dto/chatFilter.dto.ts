@@ -16,4 +16,7 @@ export class ChatFilterDto {
 
   @IsOptional()
   forum: Forum;
+
+  @IsOptional()
+  archived: boolean;
 }

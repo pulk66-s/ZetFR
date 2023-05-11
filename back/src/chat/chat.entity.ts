@@ -3,10 +3,12 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToOne,
+  OneToMany,
   JoinTable,
 } from 'typeorm';
 import { User } from '../user/user.entity';
 import { Forum } from 'src/forum/forum.entity';
+import { ReportChat } from 'src/report/chat/report.chat.entity';
 
 @Entity()
 export class Chat {
@@ -23,4 +25,16 @@ export class Chat {
   @ManyToOne(() => Forum, (forum) => forum.chats)
   @JoinTable()
   forum: User;
+
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  createdAt: Date;
+
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  updatedAt: Date;
+
+  @Column({ default: false })
+  archived: boolean;
+
+  @OneToMany(() => ReportChat, (reportChat) => reportChat.chat)
+  reports: ReportChat[];
 }
