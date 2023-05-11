@@ -17,8 +17,19 @@ class ReportChatApi extends BaseApi {
                 }
             });
 
-            console.log(response);
             return true;
+        } catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
+
+    async getReports() {
+        try {
+            const response = await this.get("/");
+
+            console.log("response", response);
+            return response;
         } catch (error) {
             console.log(error);
             return false;

@@ -15,7 +15,9 @@ export class Chat {
   @PrimaryGeneratedColumn('uuid')
   uuid: string;
 
-  @Column()
+  @Column({
+    type: 'text',
+  })
   content: string;
 
   @ManyToOne(() => User, (user) => user.chats)

@@ -55,6 +55,7 @@ export default class ForumByUuidPage extends React.Component {
         title: "Oops...",
         text: "Something went wrong!",
       });
+      return;
     }
     window.location.reload();
   };

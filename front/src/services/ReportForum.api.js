@@ -24,6 +24,17 @@ class ReportForumApi extends BaseApi {
             return false;
         }
     }
+
+    async getAllReports() {
+        try {
+            const response = await this.get("/");
+
+            return response;
+        } catch (err) {
+            console.log(err);
+            return []
+        }
+    }
 }
 
 let reportForumApi = new ReportForumApi();

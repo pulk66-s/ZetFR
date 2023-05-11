@@ -15,10 +15,6 @@ h1 {
     padding: 0;
 }
 
-.chat_content_box * {
-    border: 1px solid red;
-}
-
 .chat_content_top {
     display: flex;
     flex-direction: row;

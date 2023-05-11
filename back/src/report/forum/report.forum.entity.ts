@@ -8,6 +8,12 @@ import {
 import { Forum } from 'src/forum/forum.entity';
 import { User } from 'src/user/user.entity';
 
+export enum ReportForumStatus {
+  PENDING = 'PENDING',
+  ACCEPTED = 'ACCEPTED',
+  REJECTED = 'REJECTED',
+}
+
 @Entity()
 export class ReportForum {
   @PrimaryGeneratedColumn('uuid')
@@ -30,4 +36,14 @@ export class ReportForum {
     default: false,
   })
   archived: boolean;
+
+  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  createdAt: Date;
+
+  @Column({
+    type: 'enum',
+    enum: ReportForumStatus,
+    default: ReportForumStatus.PENDING,
+  })
+  status: ReportForumStatus;
 }

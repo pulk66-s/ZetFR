@@ -10,7 +10,8 @@ import AdminHomePage from './pages/admin/home.page';
 import AdminUserPage from './pages/admin/user.page';
 import AdminForumPage from './pages/admin/forum.page';
 import OptionPage from './pages/main/options.page';
-
+import DataHomePage from './pages/data/home.page';
+import DataReport from './pages/data/report.page';
 
 function App() {
   return (
@@ -26,6 +27,8 @@ function App() {
         <Route path="/admin/user" element={<AdminUserPage />} />
         <Route path="/admin/forum" element={<AdminForumPage />} />
         <Route path="/options" element={<OptionPage />} />
+        <Route path="/data" element={<DataHomePage />} />
+        <Route path="/data/report" element={<DataReport />} />
       </Routes>
     </BrowserRouter>
   );

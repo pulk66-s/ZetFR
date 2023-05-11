@@ -260,4 +260,11 @@ Content-Type: application/json
     "content": "C'est un forum de merde"
 }
 ###
+DELETE http://localhost:3000/report/forum?force=true
+Content-Type: application/json
+
+{
+    "uuid": "51dfcec6-1771-405b-b5da-3f487fa086e7"
+}
+###
 GET http://localhost:3000/report/chat

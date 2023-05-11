@@ -16,6 +16,9 @@ export default class BasicHeaderComponent extends React.Component {
             <button className="btn btn-secondary">
               <a href="/options">Options</a>
             </button>
+            <button className="btn btn-secondary">
+              <a href="/data">Data</a>
+            </button>
           </div>
         </header>
       </div>
