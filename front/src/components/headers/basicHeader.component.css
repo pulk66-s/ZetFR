@@ -6,23 +6,23 @@
 
 .header_div>header {
     height: 10%;
-    width: 50%;
+    width: 100%;
     margin: auto;
     display: flex;
     justify-content: space-between;
-    /* make a white line under the div */
 }
 
 .header_div>header>div {
+    border: 1px solid red;
     height: 100%;
     width: 100%;
     align-items: center;
+    flex: 1;
 }
 
 .header_div>header>div>a {
     text-decoration: none;
     color: white;
-
 }
 
 .header_div>header p {
@@ -31,4 +31,20 @@
     text-align: center;
     margin: auto;
     font-size: 42px;
+}
+
+.header_div>header>.options {
+    width: 25%;
+    height: 100%;
+}
+
+.header_div>header>.rules {
+    width: 50%;
+    margin-left: 25%;
+}
+
+.header_div>header>.options>button>a {
+    text-decoration: none;
+    color: black;
+    text-align: center;
 }

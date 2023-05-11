@@ -23,6 +23,18 @@ class UserApi extends BaseApi {
         }
     }
 
+    async getByUuid(uuid, token) {
+        try {
+            const res = await this.get(`/${uuid}`, token)
+
+            console.log(res);
+            return res;
+        } catch (err) {
+            console.log(err);
+            return {};
+        }
+    }
+
     async getByEmail(email, token) {
         try {
             const response = await this.post("/", {
@@ -44,6 +56,23 @@ class UserApi extends BaseApi {
         } catch (err) {
             console.log(err)
             return []
+        }
+    }
+
+    async updateUser(uuid, data, token) {
+        try {
+            const res = await this.put(`/`, {
+                filter: {
+                    uuid: uuid
+                },
+                user: data
+            }, token);
+
+            console.log("updateUser", res);
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
         }
     }
 }

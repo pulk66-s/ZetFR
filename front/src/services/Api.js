@@ -5,7 +5,7 @@ export default class Api {
         this.url = 'http://localhost:3000/' + endpoint;
     }
 
-    async get(endpoint, body = {}, token = undefined) {
+    async get(endpoint, token = undefined) {
         let headers = {
             'Content-Type': 'application/json'
         };
@@ -14,10 +14,8 @@ export default class Api {
             headers['Authorization'] = token;
         }
 
-        console.log("data", body);
         const response = await axios.get(this.url + endpoint, {
-            headers: headers,
-            data: body
+            headers: headers
         });
         return response.data;
     }
@@ -32,8 +30,14 @@ export default class Api {
         return response.data;
     }
 
-    async put(endpoint, body = {}) {
-        const response = await axios.put(this.url + endpoint, body);
+    async put(endpoint, body = {}, token = "") {
+        const response = await axios.put(this.url + endpoint, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token
+            }
+        });
+
         return response.data;
     }
 
