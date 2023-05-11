@@ -4,7 +4,7 @@
     border-bottom: 1px solid white;
 }
 
-header {
+.header_div>header {
     height: 10%;
     width: 50%;
     margin: auto;
@@ -13,19 +13,19 @@ header {
     /* make a white line under the div */
 }
 
-header>div {
+.header_div>header>div {
     height: 100%;
     width: 100%;
     align-items: center;
 }
 
-header>div>a {
+.header_div>header>div>a {
     text-decoration: none;
     color: white;
 
 }
 
-header p {
+.header_div>header p {
     height: 100%;
     width: 100%;
     text-align: center;
