@@ -9,6 +9,7 @@ import {
 import { User } from '../user/user.entity';
 import { Forum } from 'src/forum/forum.entity';
 import { ReportChat } from 'src/report/chat/report.chat.entity';
+import { ChatHistory } from 'src/chatHistory/chatHistory.entity';
 
 @Entity()
 export class Chat {
@@ -39,4 +40,7 @@ export class Chat {
 
   @OneToMany(() => ReportChat, (reportChat) => reportChat.chat)
   reports: ReportChat[];
+
+  @OneToMany(() => ChatHistory, (chatHistory) => chatHistory.chat)
+  chatHistory: ChatHistory[];
 }

@@ -37,7 +37,6 @@ class ForumApi extends BaseApi {
                 }
             });
 
-            console.log("createForum", res);
             return true;
         } catch (err) {
             console.log(err);

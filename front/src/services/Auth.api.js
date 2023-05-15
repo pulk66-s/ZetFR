@@ -36,7 +36,6 @@ class AuthApi extends BaseApi {
 
     async haveAccessToAdminPanel(token) {
         try {
-            console.log("token", token);
             await this.post('/access/admin_panel', {
                 token: token
             })

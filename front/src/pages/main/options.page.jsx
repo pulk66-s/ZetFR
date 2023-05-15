@@ -16,7 +16,6 @@ export default function OptionPage() {
     }
   }, []);
 
-  console.log("user", user);
   return (
     <div className="option_parent">
       <header>

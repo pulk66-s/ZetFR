@@ -4,11 +4,14 @@ import { Chat } from './chat.entity';
 import { Repository } from 'typeorm';
 import { ChatFilterDto } from './dto/chatFilter.dto';
 import { CreateChatDto } from './dto/createChat.dto';
+import { ChatHistoryService } from 'src/chatHistory/chatHistory.service';
+import { ChatHistory } from 'src/chatHistory/chatHistory.entity';
 
 @Injectable()
 export class ChatService {
   constructor(
     @InjectRepository(Chat) private readonly chatRepository: Repository<Chat>,
+    private readonly chatHistoryService: ChatHistoryService,
   ) {}
 
   updateDefaultChatFilter(chatFilter: ChatFilterDto): ChatFilterDto {
@@ -20,7 +23,7 @@ export class ChatService {
 
   async getAllChats(): Promise<Chat[]> {
     return await this.chatRepository.find({
-      relations: ['creator', 'forum'],
+      relations: ['creator', 'forum', 'chatHistory'],
     });
   }
 
@@ -29,14 +32,14 @@ export class ChatService {
 
     return await this.chatRepository.find({
       where: filter,
-      relations: ['creator', 'forum'],
+      relations: ['creator', 'forum', 'chatHistory'],
     });
   }
 
   async getChatByUuid(uuid: string): Promise<Chat> {
     return await this.chatRepository.findOne({
       where: { uuid },
-      relations: ['creator', 'forum'],
+      relations: ['creator', 'forum', 'chatHistory'],
     });
   }
 
@@ -57,5 +60,23 @@ export class ChatService {
     filter = this.updateDefaultChatFilter(filter);
 
     return await this.chatRepository.remove(await this.getChats(filter));
+  }
+
+  async editChat(uuid: string, content: string): Promise<Chat> {
+    const chat: Chat = await this.getChatByUuid(uuid);
+
+    this.chatHistoryService.create({
+      content: chat.content,
+      chat: chat,
+    } as ChatHistory);
+    await this.updateChat(
+      {
+        uuid: uuid,
+      } as ChatFilterDto,
+      {
+        content: content,
+      } as Chat,
+    );
+    return await this.getChatByUuid(uuid);
   }
 }

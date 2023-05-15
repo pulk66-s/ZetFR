@@ -3,7 +3,7 @@ GET http://localhost:3000/
 POST http://localhost:3000/user
 ### 
 POST http://localhost:3000/user
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNzJjNzQ5NTctMjk1MC00YmI1LTliYjgtNDU2YmI4YmNjMzE1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM4MTg2MTEsImV4cCI6MTY4MzgyMjIxMX0.YHd-XDiosaRNW41zeQKfduCES8asPAdthAE33rTvxMY
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiMDllMjU2MGYtNDQ1Yi00OTM4LThiYmEtODM0YTIyYmE0OGM1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODQxODc4OTUsImV4cCI6MTY4NDE5MTQ5NX0.oSA4fSCBqaBj35fGGI-CcFD2auy0FrqyimnzeYnfAl0
 ###
 POST http://localhost:3000/user/create
 Content-Type: application/json
@@ -141,7 +141,7 @@ Content-Type: application/json
     "name": "forum1",
     "description": "description1",
     "creator": {
-        "uuid": "27b2c56e-632f-4bee-b8c5-1b2fe3e2c9af"
+        "uuid": "b5ac954f-ef54-4420-915a-53e33d125beb"
     }
 }
 ###
@@ -205,12 +205,12 @@ POST http://localhost:3000/chat
 Content-Type: application/json
 
 {
-    "content": "content4",
+    "content": "content",
     "forum": {
-        "uuid": "7f9892a9-cfcf-497d-a577-5c6cabc709b9"
+        "uuid": "82658720-0e7f-4895-93f1-3a75a3d96783"
     },
     "creator": {
-        "uuid": "6bb7d998-a1c4-4a2f-803b-6f3c6e90f6e0"
+        "uuid": "b5ac954f-ef54-4420-915a-53e33d125beb"
     }
 }
 ###
@@ -268,3 +268,13 @@ Content-Type: application/json
 }
 ###
 GET http://localhost:3000/report/chat
+###
+POST http://localhost:3000/chat/edit
+Content-Type: application/json
+
+{
+    "uuid": "686ce071-ae6e-42c3-81c9-e93a6c19a227",
+    "content": "edit content"
+}
+###
+GET http://localhost:3000/chat

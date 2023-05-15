@@ -4,7 +4,7 @@ import "react-quill/dist/quill.snow.css";
 import "./richChatEditor.component.css";
 
 function RichChatEditor(props) {
-  let [value, setValue] = useState("");
+  let [value, setValue] = useState(props.value || "");
   let onSubmitFct = () => {
     if (props.onSubmit) {
       props.onSubmit(value);
@@ -12,14 +12,17 @@ function RichChatEditor(props) {
   };
 
   return (
-    <div className="editor_container">
-      <ReactQuill
-        className="editor"
-        theme="snow"
-        value={value}
-        onChange={setValue}
-      />
-      <button onClick={onSubmitFct} className="btn btn-primary">
+    <div className="editor_parent">
+      <div className="editor_container">
+        <ReactQuill
+          className="editor"
+          theme="snow"
+          value={value}
+          onChange={setValue}
+          scrollingContainer={".editor_container"}
+        />
+      </div>
+      <button onClick={onSubmitFct} className="publish_btn btn btn-primary">
         Publier
       </button>
     </div>

@@ -28,7 +28,6 @@ class ReportChatApi extends BaseApi {
         try {
             const response = await this.get("/");
 
-            console.log("response", response);
             return response;
         } catch (error) {
             console.log(error);

@@ -6,10 +6,14 @@ export default class BasicHeaderComponent extends React.Component {
     return (
       <div className="header_div">
         <header>
-          <div></div>
+          <div className="home">
+            <a href="/forum">
+              <button className="btn btn-secondary">Home</button>
+            </a>
+          </div>
           <div className="rules">
             <a href="/zet/rules">
-              <p>Rules</p>
+              <p>What is Zet ?</p>
             </a>
           </div>
           <div className="options">

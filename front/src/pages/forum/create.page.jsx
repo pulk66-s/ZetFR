@@ -11,10 +11,10 @@ function CreateForumPage() {
 
   const submitForm = async (e) => {
     e.preventDefault();
-    const user = Storage.getUserInfo();
 
+    const user = Storage.getUserInfo();
     const res = await ForumApi.createForum(name, description, user.uuid);
-    console.log("forum", name, description, user.uuid, res);
+
     if (!res) {
       Swal.fire({
         icon: "error",

@@ -68,7 +68,6 @@ class UserApi extends BaseApi {
                 user: data
             }, token);
 
-            console.log("updateUser", res);
             return true;
         } catch (err) {
             console.log(err);

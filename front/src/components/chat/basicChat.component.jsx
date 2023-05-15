@@ -4,11 +4,12 @@ import "./basicChat.component.css";
 import Swal from "sweetalert2";
 import reportChatApi from "../../services/ReportChat.api";
 import Storage from "../../services/Storage";
+import RichChatEditor from "./richChatEditor.component";
 
 export default function BasicChatComponent(props) {
   let [chat, setChat] = useState({});
   let [isClicked, setIsClicked] = useState(false);
-  let token = Storage.getLoginToken();
+  let [isEditing, setIsEditing] = useState(false);
   let user = Storage.getUserInfo();
 
   if (!props.uuid) {
@@ -35,11 +36,7 @@ export default function BasicChatComponent(props) {
       confirmButtonText: "Send",
       showLoaderOnConfirm: true,
       preConfirm: async (reason) => {
-        const res = await reportChatApi.create(
-          user.uuid,
-          props.uuid,
-          reason
-        );
+        const res = await reportChatApi.create(user.uuid, props.uuid, reason);
 
         if (!res) {
           Swal.showValidationMessage(
@@ -52,11 +49,41 @@ export default function BasicChatComponent(props) {
     });
   };
 
+  const submitChat = async (value) => {
+    const res = await ChatApi.editChat(chat.uuid, value);
+
+    if (!res) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong!",
+      });
+      return;
+    }
+    window.location.reload();
+  };
+
   if (!chat) {
     return <div>Chat not found</div>;
   }
   return (
     <div className="chat_content_parent">
+      {isEditing ? (
+        <div className="chat_editing">
+          <div className="prompt">Edit your chat</div>
+          <div className="body">
+            <RichChatEditor value={chat.content} onSubmit={submitChat} />
+          </div>
+          <div className="cancel_div">
+            <button
+              onClick={() => setIsEditing(false)}
+              className="btn btn-primary"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className="chat_content_box">
         <div className="chat_content_top">
           <p>{chat.creator?.name}:</p>
@@ -71,7 +98,11 @@ export default function BasicChatComponent(props) {
       </div>
       {isClicked ? (
         <div className="options">
-          <i onClick={onClickReport} class="fa-solid fa-flag"></i>
+          <i onClick={onClickReport} class="report_flag fa-solid fa-flag"></i>
+          <i
+            onClick={() => setIsEditing(true)}
+            class="fa-solid fa-pen-to-square"
+          ></i>
         </div>
       ) : (
         <div></div>

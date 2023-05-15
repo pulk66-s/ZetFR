@@ -4,6 +4,12 @@
     border-bottom: 1px solid white;
 }
 
+.header_div .home a button{
+    text-decoration: none;
+    color: black;
+    margin: 10px;
+}
+
 .header_div>header {
     height: 10%;
     width: 100%;

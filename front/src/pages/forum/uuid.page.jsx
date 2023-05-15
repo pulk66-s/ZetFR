@@ -40,15 +40,12 @@ export default class ForumByUuidPage extends React.Component {
   }
 
   submitChat = async (value) => {
-    console.log(value);
-    console.log("submit", value, this.forum, this.loggedUser);
     const res = await ChatApi.createChat(
       value,
       this.forum.uuid,
       this.loggedUser.uuid
     );
 
-    console.log("submitChat", res);
     if (!res) {
       Swal.fire({
         icon: "error",
@@ -61,7 +58,6 @@ export default class ForumByUuidPage extends React.Component {
   };
 
   render() {
-    console.log(this.forum);
     if (!this.forum) {
       return <div className="full_size">Loading...</div>;
     }
