@@ -1,4 +1,5 @@
 import { Chat } from 'src/chat/chat.entity';
+import { User } from 'src/user/user.entity';
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
 
 @Entity()
@@ -19,4 +20,7 @@ export class ChatHistory {
 
   @ManyToOne(() => Chat, (chat) => chat.chatHistory)
   chat: Chat;
+
+  @ManyToOne(() => User, (user) => user.chatHistory)
+  creator: User;
 }

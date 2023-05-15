@@ -11,6 +11,7 @@ import { Forum } from 'src/forum/forum.entity';
 import { Chat } from 'src/chat/chat.entity';
 import { ReportForum } from 'src/report/forum/report.forum.entity';
 import { ReportChat } from 'src/report/chat/report.chat.entity';
+import { ChatHistory } from 'src/chatHistory/chatHistory.entity';
 
 @Entity()
 export class User {
@@ -57,4 +58,7 @@ export class User {
 
   @OneToMany(() => ReportChat, (reportChat) => reportChat.creator)
   reportsChat: ReportChat[];
+
+  @OneToMany(() => ChatHistory, (chatHistory) => chatHistory.creator)
+  chatHistory: ChatHistory[];
 }

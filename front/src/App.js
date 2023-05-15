@@ -12,6 +12,7 @@ import AdminForumPage from './pages/admin/forum.page';
 import OptionPage from './pages/main/options.page';
 import DataHomePage from './pages/data/home.page';
 import DataReport from './pages/data/report.page';
+import ChatHistoryPage from './pages/history/chat/history.chat.page';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
         <Route path="/options" element={<OptionPage />} />
         <Route path="/data" element={<DataHomePage />} />
         <Route path="/data/report" element={<DataReport />} />
+        <Route path="/history/chat/:uuid" element={<ChatHistoryPage />} />
       </Routes>
     </BrowserRouter>
   );

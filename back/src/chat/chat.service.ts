@@ -24,6 +24,11 @@ export class ChatService {
   async getAllChats(): Promise<Chat[]> {
     return await this.chatRepository.find({
       relations: ['creator', 'forum', 'chatHistory'],
+      order: {
+        chatHistory: {
+          createdAt: 'ASC',
+        },
+      },
     });
   }
 
@@ -33,6 +38,11 @@ export class ChatService {
     return await this.chatRepository.find({
       where: filter,
       relations: ['creator', 'forum', 'chatHistory'],
+      order: {
+        chatHistory: {
+          createdAt: 'ASC',
+        },
+      },
     });
   }
 
@@ -40,6 +50,11 @@ export class ChatService {
     return await this.chatRepository.findOne({
       where: { uuid },
       relations: ['creator', 'forum', 'chatHistory'],
+      order: {
+        chatHistory: {
+          createdAt: 'ASC',
+        },
+      },
     });
   }
 

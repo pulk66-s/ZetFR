@@ -103,6 +103,8 @@ export default function BasicChatComponent(props) {
             onClick={() => setIsEditing(true)}
             class="fa-solid fa-pen-to-square"
           ></i>
+          <i onClick={() => window.location.href = `/history/chat/${chat.uuid}`}
+            class="fa-solid fa-list"></i>
         </div>
       ) : (
         <div></div>
