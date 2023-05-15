@@ -1,6 +1,6 @@
 GET http://localhost:3000/
 ###
-GET http://localhost:3000/user
+POST http://localhost:3000/user
 ### 
 POST http://localhost:3000/user
 Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiNzJjNzQ5NTctMjk1MC00YmI1LTliYjgtNDU2YmI4YmNjMzE1IiwibmFtZSI6IkpvaG4iLCJlbWFpbCI6Imh1Z28ubWFycmFzc2VAZXBpdGVjaC5ldSIsImFyY2hpdmVkIjpmYWxzZSwicm9sZXMiOltdLCJpYXQiOjE2ODM4MTg2MTEsImV4cCI6MTY4MzgyMjIxMX0.YHd-XDiosaRNW41zeQKfduCES8asPAdthAE33rTvxMY

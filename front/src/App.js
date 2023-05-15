@@ -22,7 +22,7 @@ function App() {
         <Route path="/forum/:uuid" element={<ForumByUuidPage />} />
         <Route path="/forum/create" element={<CreateForumPage />} />
         <Route path="/user/disconnected" element={<NotLoggedPage />} />
-        <Route path="/zet/rules" element={ZetRulePage} />
+        <Route path="/zet/rules" element={<ZetRulePage />} />
         <Route path="/admin" element={<AdminHomePage />} />
         <Route path="/admin/user" element={<AdminUserPage />} />
         <Route path="/admin/forum" element={<AdminForumPage />} />

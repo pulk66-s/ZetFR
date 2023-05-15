@@ -22,7 +22,6 @@ import { JWTModule } from './jwt/jwt.module';
 import { AuthMiddleware } from './middleware/auth.middleware';
 import { UserController } from './user/user.controller';
 import { ConfigModule } from '@nestjs/config';
-import configuration from 'config/configuration';
 import { ReportForumModule } from './report/forum/report.forum.module';
 import { ReportForum } from './report/forum/report.forum.entity';
 import { ReportChat } from './report/chat/report.chat.entity';
@@ -49,9 +48,6 @@ import { ReportChatModule } from './report/chat/report.chat.module';
     JWTModule,
     ReportForumModule,
     ReportChatModule,
-    ConfigModule.forRoot({
-      load: [configuration],
-    }),
   ],
   controllers: [AppController],
   providers: [AppService],
