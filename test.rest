@@ -9,9 +9,9 @@ POST http://localhost:3000/user/create
 Content-Type: application/json
 
 {
-    "name": "John",
-    "password": "123456",
-    "email": "hugo.marrasse@epitech.eu"
+    "name": "jean",
+    "password": "jean",
+    "email": "jean@gmail.com"
 }
 ###
 POST http://localhost:3000/user
@@ -141,7 +141,7 @@ Content-Type: application/json
     "name": "forum1",
     "description": "description1",
     "creator": {
-        "uuid": "80b21f5b-869a-463d-a7f9-98a57f78fb23"
+        "uuid": "e664e6bb-c280-48a9-bb78-209933bc9e0b"
     }
 }
 ###
@@ -207,10 +207,10 @@ Content-Type: application/json
 {
     "content": "content",
     "forum": {
-        "uuid": "b4dc50e4-c441-46ee-abf8-4229287202f1"
+        "uuid": "bd4c53d9-e20c-4fa0-850e-74a1eeb743bc"
     },
     "creator": {
-        "uuid": "80b21f5b-869a-463d-a7f9-98a57f78fb23"
+        "uuid": "e664e6bb-c280-48a9-bb78-209933bc9e0b"
     }
 }
 ###
@@ -227,8 +227,8 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "password": "123456",
-    "email": "hugo.marrasse@epitech.eu"
+    "password": "jean",
+    "email": "jean@gmail.com"
 }
 ###
 POST http://localhost:3000/auth/user/valid
@@ -271,10 +271,11 @@ GET http://localhost:3000/report/chat
 ###
 POST http://localhost:3000/chat/edit
 Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1dWlkIjoiYzE1NDViZDAtMWEzNS00MTFmLTk0NzgtOGY2NGNhYzM5N2NkIiwibmFtZSI6ImplYW4iLCJlbWFpbCI6ImplYW5AZ21haWwuY29tIiwiYXJjaGl2ZWQiOmZhbHNlLCJyb2xlcyI6W10sImlhdCI6MTY4NDE5NDk5MiwiZXhwIjoxNjg0MTk4NTkyfQ.jkICW3pEqwNXFYVncqLL67RaXP2r98Gwm8eZFrbcn3U
 
 {
-    "uuid": "86f3523e-6a1a-4405-a568-2dbb72495ebb",
-    "content": "edit content 2"
+    "uuid": "20e42ea9-ef45-4dc0-b9f1-fd3e09a83275",
+    "content": "edit content"
 }
 ###
 GET http://localhost:3000/chat

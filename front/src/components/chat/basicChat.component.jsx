@@ -11,6 +11,9 @@ export default function BasicChatComponent(props) {
   let [isClicked, setIsClicked] = useState(false);
   let [isEditing, setIsEditing] = useState(false);
   let user = Storage.getUserInfo();
+  let token = Storage.getLoginToken();
+
+  console.log("chat", chat, "user", user);
 
   if (!props.uuid) {
     throw new Error("uuid is required");
@@ -50,7 +53,7 @@ export default function BasicChatComponent(props) {
   };
 
   const submitChat = async (value) => {
-    const res = await ChatApi.editChat(chat.uuid, value);
+    const res = await ChatApi.editChat(chat.uuid, value, token);
 
     if (!res) {
       Swal.fire({
@@ -61,6 +64,17 @@ export default function BasicChatComponent(props) {
       return;
     }
     window.location.reload();
+  };
+
+  const convertDate = (date) => {
+    if (!date) {
+      return "";
+    }
+    const [dateString, timeString] = date.split("T");
+    const [year, month, day] = dateString.split("-");
+    const [hour, minute] = timeString.split(":");
+
+    return `${day}/${month}/${year} ${hour}:${minute}`;
   };
 
   if (!chat) {
@@ -95,16 +109,32 @@ export default function BasicChatComponent(props) {
         <div className="chat_content_bottom">
           <p dangerouslySetInnerHTML={{ __html: chat.content }}></p>
         </div>
+        <div>
+          <span>Créer Le: </span>
+          {convertDate(chat.createdAt)}
+        </div>
+        {chat.chatHistory !== [] ? (
+          <div>
+            <span>Modifié le: </span>
+            {convertDate(chat.updatedAt)}
+          </div>
+        ) : null}
       </div>
       {isClicked ? (
         <div className="options">
           <i onClick={onClickReport} class="report_flag fa-solid fa-flag"></i>
+          {chat.creator.uuid === user.uuid ? (
+            <i
+              onClick={() => setIsEditing(true)}
+              class="fa-solid fa-pen-to-square"
+            ></i>
+          ) : null}
           <i
-            onClick={() => setIsEditing(true)}
-            class="fa-solid fa-pen-to-square"
+            onClick={() =>
+              (window.location.href = `/history/chat/${chat.uuid}`)
+            }
+            class="fa-solid fa-list"
           ></i>
-          <i onClick={() => window.location.href = `/history/chat/${chat.uuid}`}
-            class="fa-solid fa-list"></i>
         </div>
       ) : (
         <div></div>

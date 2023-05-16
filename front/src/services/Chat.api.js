@@ -35,12 +35,12 @@ class ChatApi extends BaseApi {
         }
     }
 
-    async editChat(uuid, content) {
+    async editChat(uuid, content, token) {
         try {
             await this.post("/edit", {
                 uuid: uuid,
                 content: content
-            })
+            }, token);
 
             return true;
         } catch (err) {

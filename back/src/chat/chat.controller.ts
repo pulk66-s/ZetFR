@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  Req,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { Chat } from './chat.entity';
@@ -13,6 +14,7 @@ import { ChatFilterDto } from './dto/chatFilter.dto';
 import { UpdateChatDto } from './dto/updateChat.dto';
 import { CreateChatDto } from './dto/createChat.dto';
 import { EditChatDto } from './dto/editChat.dto';
+import { User } from 'src/user/user.entity';
 
 @Controller('chat')
 export class ChatController {
@@ -44,7 +46,16 @@ export class ChatController {
   }
 
   @Post('/edit')
-  async editChat(@Body() body: EditChatDto): Promise<Chat> {
+  async editChat(
+    @Req() req: Request,
+    @Body() body: EditChatDto,
+  ): Promise<Chat> {
+    const user: User = req['user'];
+    const chat = await this.chatService.getChatByUuid(body.uuid);
+
+    if (chat.creator.uuid !== user.uuid) {
+      throw new Error('You are not the creator of this chat');
+    }
     return await this.chatService.editChat(body.uuid, body.content);
   }
 }

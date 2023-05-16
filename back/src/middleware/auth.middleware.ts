@@ -25,6 +25,8 @@ export class AuthMiddleware implements NestMiddleware {
     if (!user) {
       return next('User not found');
     }
+
+    req['user'] = user;
     next();
   }
 }

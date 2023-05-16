@@ -72,5 +72,9 @@ export class AppModule implements NestModule {
         method: RequestMethod.POST,
       })
       .forRoutes(UserController);
+    consumer.apply(AuthMiddleware).forRoutes({
+      path: '/chat/edit',
+      method: RequestMethod.POST,
+    });
   }
 }
