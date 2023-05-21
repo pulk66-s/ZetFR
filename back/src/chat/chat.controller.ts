@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   Req,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
@@ -21,7 +22,15 @@ export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Get()
-  async getAllChats(@Body() filter: ChatFilterDto): Promise<Chat[]> {
+  async getAllChats(
+    @Query('all') all_string: string,
+    @Body() filter: ChatFilterDto,
+  ): Promise<Chat[]> {
+    const all: boolean = all_string === 'true';
+
+    if (all === true) {
+      return await this.chatService.getAllChats();
+    }
     return await this.chatService.getChats(filter);
   }
 
@@ -41,8 +50,19 @@ export class ChatController {
   }
 
   @Delete()
-  async deleteChat(@Body() filter: ChatFilterDto): Promise<Chat[]> {
-    return await this.chatService.deleteChat(filter);
+  async deleteChat(
+    @Req() req: Request,
+    @Body() filter: ChatFilterDto,
+    @Query('force') force: boolean,
+  ): Promise<Chat[]> {
+    const user: User = req['user'];
+    const chat: Chat = (await this.chatService.getChats(filter))[0];
+
+    force = force ?? false;
+    if (chat.creator.uuid !== user.uuid) {
+      throw new Error('You are not the creator of this chat');
+    }
+    return await this.chatService.deleteChat(filter, force);
   }
 
   @Post('/edit')

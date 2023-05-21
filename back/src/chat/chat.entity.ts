@@ -46,6 +46,10 @@ export class Chat {
   @OneToMany(() => ReportChat, (reportChat) => reportChat.chat)
   reports: ReportChat[];
 
-  @OneToMany(() => ChatHistory, (chatHistory) => chatHistory.chat)
+  @OneToMany(() => ChatHistory, (chatHistory) => chatHistory.chat, {
+    cascade: true,
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+  })
   chatHistory: ChatHistory[];
 }

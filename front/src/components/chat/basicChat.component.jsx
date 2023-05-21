@@ -77,6 +77,20 @@ export default function BasicChatComponent(props) {
     return `${day}/${month}/${year} ${hour}:${minute}`;
   };
 
+  const deleteChat = async () => {
+    const res = await ChatApi.deleteChat(chat.uuid, token);
+
+    if (!res) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Something went wrong!",
+      });
+      return;
+    }
+    window.location.reload();
+  };
+
   if (!chat) {
     return <div>Chat not found</div>;
   }
@@ -100,7 +114,10 @@ export default function BasicChatComponent(props) {
       ) : null}
       <div className="chat_content_box">
         <div className="chat_content_top">
-          <p>{chat.creator?.name}:</p>
+          <div className="chat_content_top_header">
+            <p>{chat.creator?.name}:</p>
+            {chat.chatHistory?.length > 0 ? <p>Edited</p> : <div></div>}
+          </div>
           <i
             onClick={() => setIsClicked(!isClicked)}
             class="fa-solid fa-bars"
@@ -113,7 +130,7 @@ export default function BasicChatComponent(props) {
           <span>Créer Le: </span>
           {convertDate(chat.createdAt)}
         </div>
-        {chat.chatHistory !== [] ? (
+        {chat.chatHistory?.length > 0 ? (
           <div>
             <span>Modifié le: </span>
             {convertDate(chat.updatedAt)}
@@ -135,6 +152,9 @@ export default function BasicChatComponent(props) {
             }
             class="fa-solid fa-list"
           ></i>
+          {chat.creator.uuid === user.uuid ? (
+            <i onClick={deleteChat} class="fa-solid fa-trash"></i>
+          ) : null}
         </div>
       ) : (
         <div></div>

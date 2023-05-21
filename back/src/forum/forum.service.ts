@@ -40,6 +40,11 @@ export class ForumService {
     return await this.forumRepository.findOne({
       where: { uuid },
       relations: ['creator', 'chats', 'tags'],
+      order: {
+        chats: {
+          createdAt: 'DESC',
+        },
+      },
     });
   }
 

@@ -28,6 +28,7 @@ export class ChatService {
         chatHistory: {
           createdAt: 'ASC',
         },
+        createdAt: 'DESC',
       },
     });
   }
@@ -42,6 +43,7 @@ export class ChatService {
         chatHistory: {
           createdAt: 'ASC',
         },
+        createdAt: 'DESC',
       },
     });
   }
@@ -71,10 +73,14 @@ export class ChatService {
     return chats;
   }
 
-  async deleteChat(filter: ChatFilterDto): Promise<Chat[]> {
+  async deleteChat(filter: ChatFilterDto, forced = false): Promise<Chat[]> {
     filter = this.updateDefaultChatFilter(filter);
-
-    return await this.chatRepository.remove(await this.getChats(filter));
+    if (forced) {
+      return await this.chatRepository.remove(await this.getChats(filter));
+    }
+    return await this.updateChat(filter, {
+      archived: true,
+    } as Chat);
   }
 
   async editChat(uuid: string, content: string): Promise<Chat> {

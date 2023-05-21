@@ -10,6 +10,7 @@ import AuthApi from "../../services/Auth.api";
 import UserApi from "../../services/User.api";
 import Swal from "sweetalert2";
 import BackButton from "../../components/buttons/back.component";
+import ArchivedChatComponent from "../../components/chat/archivedChat.component"
 
 export default class ForumByUuidPage extends React.Component {
   constructor(props) {
@@ -74,9 +75,13 @@ export default class ForumByUuidPage extends React.Component {
             </div>
           </div>
           <div className="chat_box">
-            {this.forum.chats?.map((chat) => (
-              <BasicChatComponent uuid={chat.uuid} />
-            ))}
+            {this.forum.chats?.map((chat) =>
+              chat.archived ? (
+                <ArchivedChatComponent uuid={chat.uuid} />
+              ) : (
+                <BasicChatComponent uuid={chat.uuid} />
+              )
+            )}
             <div className="question_creation">
               <h4>Tu veux participer à la discussion ?</h4>
             </div>

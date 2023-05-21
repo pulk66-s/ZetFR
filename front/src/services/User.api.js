@@ -74,6 +74,20 @@ class UserApi extends BaseApi {
             return false;
         }
     }
+
+    async deleteUser(uuid, token) {
+        try {
+            console.log("this is pur euuid", uuid, token);
+            await this.delete("/", {
+                "uuid": uuid
+            }, token);
+
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
+        }
+    }
 }
 
 const userApi = new UserApi();

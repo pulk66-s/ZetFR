@@ -10,6 +10,7 @@ export default function UserDataTable(props) {
           <li>Name</li>
           <li>Email</li>
           <li>Password</li>
+          <li>Actions</li>
         </ul>
       </div>
       {props.users.map((user) => (

@@ -41,8 +41,17 @@ export default class Api {
         return response.data;
     }
 
-    async delete(endpoint, body = {}) {
-        const response = await axios.delete(this.url + endpoint, body);
+    async delete(endpoint, body = {}, token = "") {
+        console.log("the pure body", body, token);
+
+        const response = await axios.delete(this.url + endpoint, {
+            data: body,
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token
+            }
+        })
+        console.log("delete", response);
         return response.data;
     }
 }

@@ -32,7 +32,7 @@ import { ChatHistory } from './chatHistory/chatHistory.entity';
   imports: [
     TypeOrmModule.forRoot({
       type: 'mariadb',
-      host: 'mariaDB',
+      host: '127.0.0.1',
       port: 3306,
       username: 'root',
       password: '123456',
@@ -72,9 +72,15 @@ export class AppModule implements NestModule {
         method: RequestMethod.POST,
       })
       .forRoutes(UserController);
-    consumer.apply(AuthMiddleware).forRoutes({
-      path: '/chat/edit',
-      method: RequestMethod.POST,
-    });
+    consumer.apply(AuthMiddleware).forRoutes(
+      {
+        path: '/chat/edit',
+        method: RequestMethod.POST,
+      },
+      {
+        path: '/chat',
+        method: RequestMethod.DELETE,
+      },
+    );
   }
 }

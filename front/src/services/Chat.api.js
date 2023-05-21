@@ -48,6 +48,23 @@ class ChatApi extends BaseApi {
             return false;
         }
     }
+
+    async deleteChat(uuid, token) {
+        try {
+            console.log("deleteChat", {
+                uuid: uuid
+            }, token)
+            const res = await this.delete("/", {
+                uuid: uuid
+            }, token);
+
+            console.log("deleteChat", res);
+            return true;
+        } catch (err) {
+            console.log(err);
+            return false;
+        }
+    }
 }
 
 let chatApi = new ChatApi();

@@ -24,3 +24,7 @@
     padding: 5px;
     overflow-x: auto;
 }
+
+.user_data_line i:hover {
+    cursor: pointer;
+}

@@ -15,18 +15,18 @@ services:
       - MARIADB_ROOT_PASSWORD=123456
       - TZ=Europe/Paris
 
-  nestJS:
-    build:
-      context: ./back
-    image: node:latest
-    container_name: nestjs
-    restart: always
-    ports:
-      - "3000:3000"
-    networks:
-      - mariaDB
-    depends_on:
-      - mariaDB
+  # nestJS:
+  #   build:
+  #     context: ./back
+  #   image: node:latest
+  #   container_name: nestjs
+  #   restart: always
+  #   ports:
+  #     - "3000:3000"
+  #   networks:
+  #     - mariaDB
+  #   depends_on:
+  #     - mariaDB
 
 networks:
   mariaDB: {}
